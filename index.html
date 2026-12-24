@@ -2276,7 +2276,7 @@
 <div class="lightbox" id="lightbox" hidden>
   <button type="button" class="lb-close" id="lb-close" aria-label="크게 보기 닫기">✕</button>
   <figure>
-    <p class="lb-inapp-guide" id="lb-inapp-guide" hidden>위 부적 그림을 꾹~ 눌러 "이미지 저장"해 주세요! (원본 1080×2340 PNG)</p>
+    <p class="lb-inapp-guide" id="lb-inapp-guide" hidden>아래 부적 그림을 꾹~ 눌러 "이미지 저장"해 주세요! (원본 1080×2340 PNG)</p>
     <img id="lb-img" src="" alt="">
     <div class="lb-inapp-alt" id="lb-inapp-alt" hidden>
       <button type="button" class="lb-open-external" id="lb-open-external" hidden>Chrome/Safari로 열기</button>
@@ -4131,7 +4131,7 @@
   /* 인앱 브라우저 자동 감지 (카톡·인스타·라인·네이버·스레드·페북·밴드 등 + Android WebView) */
   function isInAppBrowser() {
     var ua = navigator.userAgent || '';
-    return /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(|DaumApps|Threads|Twitter|Snapchat|Band\/|Whale|; wv\)/i.test(ua);
+    return /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(|DaumApps|Threads|Twitter|Snapchat|Band\/|; wv\)/i.test(ua);
   }
 
   /* 카카오톡 인앱은 'Chrome/Safari로 열기' 버튼을 따로 보여 줘요 */
