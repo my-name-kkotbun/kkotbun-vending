@@ -1,0 +1,7 @@
+Jua (주아체) — 제목용 표시 폰트 서브셋 (assets/fonts/Jua-subset.woff2)
+====================================================================
+- 원본: Jua-Regular.ttf (Google Fonts, https://fonts.google.com/specimen/Jua)
+- 저작권: © 2018 The Jua Project Authors
+- 라이선스: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+- 이 파일은 사이트에 쓰인 글자만 골라 서브셋(재포장)한 것입니다.
+  서브셋 재생성: python3 tools/make_font_subset.py
