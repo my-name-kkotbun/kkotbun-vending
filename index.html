@@ -1202,6 +1202,64 @@
     cursor: pointer;
   }
 
+  /* ── 인앱 브라우저(카톡·인스타 등): 원본 그림 꾹 눌러 저장 안내 ── */
+  .lb-inapp-guide {
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: #FFE596;
+    color: #3A251D;
+    border: 2.5px solid #FFF6E8;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.4;
+    text-align: center;
+    max-width: min(92vw, 460px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  .lb-inapp-alt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 420px;
+  }
+  .lb-open-external {
+    min-height: 44px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 2.5px solid #FFF6E8;
+    background: #C96F53;
+    color: #FFF8EE;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.25;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+  }
+  .lb-open-external:active { transform: translateY(3px); box-shadow: none; }
+  .lb-inapp-tip {
+    margin: 0;
+    color: #FFF3E2;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .lightbox.is-inapp {
+    padding-top: calc(60px + env(safe-area-inset-top));
+  }
+  .lightbox.is-inapp img {
+    max-height: calc(100vh - 300px);
+    max-height: calc(100dvh - 300px);
+  }
+  .lightbox img {
+    -webkit-touch-callout: default;
+    -webkit-user-select: auto;
+    user-select: auto;
+  }
+
   .noscript-msg {
     margin: 0 0 12px;
     padding: 12px 14px;
@@ -1318,6 +1376,18 @@
     font-weight: 800;
     line-height: 1.5;
     box-shadow: 0 3px 0 rgba(58, 37, 29, 0.14);
+  }
+  .inapp-banner {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px dashed var(--trim);
+    background: var(--cabinet-hi);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-align: center;
   }
   .privacy-note {
     margin: 0;
@@ -1664,6 +1734,7 @@
   </nav>
 
   <p class="privacy-banner" id="privacy-banner">🔒 입력한 생년월일은 어디에도 저장·전송되지 않아요. 화면을 닫으면 바로 사라집니다.</p>
+  <p class="inapp-banner" id="inapp-banner" hidden>📌 카톡·인스타에서는 저장 버튼 → 그림 길게 눌러 저장!</p>
 
   <!-- =====================================================================
        탭 1 — 내 오행 자판기
@@ -1930,7 +2001,7 @@
               <span class="copy-box-label">👇 길게 눌러 전체 선택 → 복사해 줘!</span>
               <textarea class="copy-box-ta" id="copy-mine-text" readonly rows="2" aria-label="복사할 문구"></textarea>
             </div>
-            <p class="note">저장하면 <b>1080×2340 PNG</b> 원본 그대로 저장돼요. 아이폰은 공유 시트에서 <b>'이미지 저장'</b>을 눌러 주세요.<br>인스타·카톡 앱 안에서는 저장이 막힐 수 있으니 <b>오른쪽 위 메뉴 → '브라우저로 열기'</b>로 열어 줘!</p>
+            <p class="note">저장하면 <b>1080×2340 PNG</b> 원본 그대로 저장돼요. 아이폰은 공유 시트에서 <b>'이미지 저장'</b>을 눌러 주세요.<br>카톡·인스타 앱 안에서는 저장 버튼을 누르면 원본 그림이 크게 열려 <b>길게 눌러 저장</b>할 수 있어요!</p>
           </div>
         </article>
       </section>
@@ -2205,7 +2276,12 @@
 <div class="lightbox" id="lightbox" hidden>
   <button type="button" class="lb-close" id="lb-close" aria-label="크게 보기 닫기">✕</button>
   <figure>
+    <p class="lb-inapp-guide" id="lb-inapp-guide" hidden>위 부적 그림을 꾹~ 눌러 "이미지 저장"해 주세요! (원본 1080×2340 PNG)</p>
     <img id="lb-img" src="" alt="">
+    <div class="lb-inapp-alt" id="lb-inapp-alt" hidden>
+      <button type="button" class="lb-open-external" id="lb-open-external" hidden>Chrome/Safari로 열기</button>
+      <p class="lb-inapp-tip" id="lb-inapp-tip" hidden>오른쪽 위 ⋮ → '외부 브라우저로 열기'를 누르면 1클릭 저장도 돼요</p>
+    </div>
     <figcaption id="lb-cap"></figcaption>
   </figure>
 </div>
@@ -2702,6 +2778,11 @@
   var elLbImg = $('lb-img');
   var elLbCap = $('lb-cap');
   var elLbClose = $('lb-close');
+  var elInappBanner = $('inapp-banner');
+  var elLbInappGuide = $('lb-inapp-guide');
+  var elLbInappAlt = $('lb-inapp-alt');
+  var elLbOpenExternal = $('lb-open-external');
+  var elLbInappTip = $('lb-inapp-tip');
 
   var elHour = $('birth-hour');
   var elBtn = $('draw-btn');
@@ -4047,6 +4128,18 @@
     return /Android/i.test(navigator.userAgent || '');
   }
 
+  /* 인앱 브라우저 자동 감지 (카톡·인스타·라인·네이버·스레드·페북·밴드 등 + Android WebView) */
+  function isInAppBrowser() {
+    var ua = navigator.userAgent || '';
+    return /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(|DaumApps|Threads|Twitter|Snapchat|Band\/|Whale|; wv\)/i.test(ua);
+  }
+
+  /* 카카오톡 인앱은 'Chrome/Safari로 열기' 버튼을 따로 보여 줘요 */
+  function isKakaoTalk() {
+    var ua = navigator.userAgent || '';
+    return /KAKAOTALK/i.test(ua);
+  }
+
   function fetchBlob(url) {
     if (typeof fetch !== 'function') return Promise.reject(new Error('no fetch'));
     return fetch(url, { cache: 'force-cache' }).then(function (r) {
@@ -4135,6 +4228,14 @@
   function saveImage(btn, url, name, shareTitle) {
     if (saveBusy) return;
     if (!url) { toast('먼저 생년월일을 넣고 결과를 확인해 줘! 🐹'); return; }
+
+    /* 인앱 브라우저(카톡·인스타 등)에서는 blob: a.click() 다운로드가 "지원하지 않는 형식" 오류를 내요.
+       다운로드를 절대 시도하지 않고, 원본 1080×2340 PNG 라이트박스를 바로 열어 "꾹 눌러 저장"을 안내해요! */
+    if (isInAppBrowser()) {
+      openLightbox(url, (shareTitle || '부적 배경화면') + ' 크게 보기', shareTitle || '', { inApp: true });
+      return;
+    }
+
     setSaveBusy(btn, true);
 
     loadBlobSafe(url).then(function (blob) {
@@ -4176,10 +4277,18 @@
     });
   }
 
-  function openLightbox(url, alt, cap) {
+  function openLightbox(url, alt, cap, opts) {
+    opts = opts || {};
+    var inApp = (opts.inApp !== undefined) ? !!opts.inApp : isInAppBrowser();
+    var isKakao = isKakaoTalk();
     elLbImg.src = url;
     elLbImg.alt = alt || '배경화면 크게 보기';
     elLbCap.textContent = cap || '';
+    elLightbox.classList.toggle('is-inapp', inApp);
+    if (elLbInappGuide) elLbInappGuide.hidden = !inApp;
+    if (elLbInappAlt) elLbInappAlt.hidden = !inApp;
+    if (elLbOpenExternal) elLbOpenExternal.hidden = !(inApp && isKakao);
+    if (elLbInappTip) elLbInappTip.hidden = !(inApp && !isKakao);
     elLightbox.hidden = false;
     elLightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -4303,6 +4412,14 @@
   function init() {
     buildBatteryRows();
     paintIdle();
+
+    /* 인앱 브라우저 안내 배너 (일반 브라우저에는 안 보여요) + 카톡 'Chrome/Safari로 열기' */
+    if (elInappBanner) elInappBanner.hidden = !isInAppBrowser();
+    if (elLbOpenExternal) {
+      elLbOpenExternal.addEventListener('click', function () {
+        location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+      });
+    }
 
     /* 테마 복원 (테마 외에는 아무것도 읽지 않아요) */
     try {
