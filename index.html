@@ -405,8 +405,11 @@
     box-shadow: 0 0 0 2.5px rgba(201, 111, 83, 0.4), 0 5px 0 rgba(58, 37, 29, 0.2);
     z-index: 2;
   }
+  .mini-card { cursor: pointer; }
   .mini-card.active .mini-badge { display: block; animation: badgePop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1); }
   .mini-card.active .mini-tag { color: var(--alert); }
+  .mini-card.picked { outline: 2.5px solid var(--awning); outline-offset: 1px; }
+  .mini-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   @keyframes badgePop {
     0% { transform: translateX(-50%) scale(0.4); opacity: 0; }
     100% { transform: translateX(-50%) scale(1); opacity: 1; }
@@ -426,18 +429,73 @@
   }
   .field-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
-  label.field {
+  .field {
     display: flex;
     flex-direction: column;
     gap: 5px;
     font-size: 12px;
     font-weight: 700;
     color: var(--muted);
+    min-width: 0;
   }
-  input[type="date"], select {
+  /* 생년월일 3칸 숫자 입력 (년 · 월 · 일) */
+  .date-group {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  .date-part {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .date-part input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 14px;
+    font-size: 17px;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    text-align: center;
+    color: var(--text);
+    background: var(--ground);
+    border: 3px solid var(--trim);
+    border-radius: 14px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .date-part input::placeholder { color: var(--muted); opacity: 0.5; font-weight: 700; }
+  .date-part input:focus { border-color: var(--awning); box-shadow: 0 0 0 3px rgba(201, 111, 83, 0.22); }
+  .date-part input.is-invalid { border-color: var(--alert); }
+  .date-part .unit {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .date-hint {
+    margin: 1px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--muted);
+    font-weight: 700;
+    min-height: 0;
+  }
+  .date-hint.is-error { color: var(--alert); }
+  select {
     width: 100%;
     min-height: 46px;
     padding: 8px 11px;
@@ -451,16 +509,13 @@
     outline: none;
     appearance: none;
     -webkit-appearance: none;
-  }
-  input[type="date"] { min-width: 0; }
-  select {
     background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%), linear-gradient(135deg, var(--text) 50%, transparent 50%);
     background-position: calc(100% - 18px) 21px, calc(100% - 12px) 21px;
     background-size: 6px 6px, 6px 6px;
     background-repeat: no-repeat;
     padding-right: 30px;
   }
-  input[type="date"]:focus, select:focus { border-color: var(--awning); }
+  select:focus { border-color: var(--awning); }
 
   .push-btn {
     width: 100%;
@@ -558,6 +613,69 @@
     color: var(--text);
     white-space: nowrap;
   }
+
+  /* ── 공동 부족(동률 최소 오행) 멀티 선택 탭 ── */
+  .multi-pick {
+    margin: 0 0 12px;
+    padding: 10px 11px 11px;
+    background: var(--ground);
+    border: 2.5px dashed var(--trim);
+    border-radius: 16px;
+  }
+  .amulet-actions .multi-pick { margin: 12px 0 4px; }
+  .multi-pick-msg {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .multi-pick-msg b { color: var(--alert); font-size: 13.5px; }
+  .multi-pick-msg .multi-el { color: var(--muted); font-weight: 700; }
+  .multi-pick-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .multi-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .multi-tab {
+    flex: 1 1 132px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+    background: var(--cabinet-hi);
+    border: 2.5px solid var(--trim);
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(58, 37, 29, 0.18);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .multi-tab .mt-kor { font-family: var(--font-display); font-weight: 400; font-size: 15.5px; }
+  .multi-tab .mt-sep { opacity: 0.5; }
+  .multi-tab .mt-nick { white-space: nowrap; }
+  .multi-tab[aria-selected="true"] {
+    background: var(--awning);
+    color: #FFF8EE;
+    box-shadow: 0 3px 0 var(--trim), 0 0 0 2px rgba(201, 111, 83, 0.35);
+  }
+  .multi-tab[aria-selected="true"]::before { content: "✓"; font-size: 12px; font-weight: 900; }
+  .multi-tab[aria-selected="true"] .mt-sep { opacity: 0.75; }
+  .multi-tab:active { transform: translateY(2px); box-shadow: none; }
 
   .pillars {
     display: grid;
@@ -1266,10 +1384,24 @@
 
         <div class="panel">
           <div class="field-row">
-            <label class="field" for="birth-date">
-              생년월일 (양력)
-              <input type="date" id="birth-date" min="1900-01-01" max="2026-12-31">
-            </label>
+            <div class="field">
+              <span class="field-label" id="birth-date-label">생년월일 (양력)</span>
+              <div class="date-group" id="birth-date-group" role="group" aria-labelledby="birth-date-label">
+                <span class="date-part">
+                  <input type="text" id="birth-year" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1998" autocomplete="bday-year" enterkeyhint="next" aria-label="태어난 해 4자리">
+                  <span class="unit" aria-hidden="true">년</span>
+                </span>
+                <span class="date-part">
+                  <input type="text" id="birth-month" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="02" autocomplete="bday-month" enterkeyhint="next" aria-label="태어난 달 2자리">
+                  <span class="unit" aria-hidden="true">월</span>
+                </span>
+                <span class="date-part">
+                  <input type="text" id="birth-day" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="13" autocomplete="bday-day" enterkeyhint="done" aria-label="태어난 날 2자리">
+                  <span class="unit" aria-hidden="true">일</span>
+                </span>
+              </div>
+              <p class="date-hint" id="birth-hint" aria-live="polite"></p>
+            </div>
             <label class="field" for="birth-hour">
               태어난 시간
               <select id="birth-hour">
@@ -1307,6 +1439,11 @@
         <div class="saju-header">
           <h2 class="saju-title" id="result-headline">내 오행 배터리</h2>
           <span class="pillar-chip" id="day-pillar-chip">아직 안 뽑았어요</span>
+        </div>
+
+        <div class="multi-pick" id="multi-pick-top" hidden>
+          <p class="multi-pick-msg" id="multi-msg-top"></p>
+          <div class="multi-tabs" id="multi-tabs-top" role="tablist" aria-label="충전할 십간 고르기"></div>
         </div>
 
         <div class="pillars" id="pillars-grid">
@@ -1396,6 +1533,10 @@
         </div>
 
         <div class="amulet-actions" id="amulet-actions" hidden>
+          <div class="multi-pick" id="multi-pick-amulet" hidden>
+            <p class="multi-pick-msg" id="multi-msg-amulet"></p>
+            <div class="multi-tabs" id="multi-tabs-amulet" role="tablist" aria-label="저장할 십간 고르기"></div>
+          </div>
           <a class="btn btn-primary" id="save-btn" href="assets/01_gap_big_forest.png" download="꽃분이_십간_갑목_큰나무_배경화면.png">📥 배경화면 저장하기</a>
           <div class="btn-row">
             <button type="button" class="btn btn-secondary" id="share-btn">🔗 결과 링크 공유</button>
@@ -1717,6 +1858,10 @@
     var chooseYang = yang <= yin;
     var stemBase = ELEMENT_ORDER.indexOf(primaryKey) * 2;  /* 목→0(갑), 화→2(병), 토→4(무), 금→6(경), 수→8(임) */
     var stem = stemBase + (chooseYang ? 0 : 1);
+    /* 공동 부족(동률 최소 오행)이면 각 오행의 같은 음/양 천간이 모두 후보 */
+    var candidates = minKeys.map(function (k) {
+      return ELEMENT_ORDER.indexOf(k) * 2 + (chooseYang ? 0 : 1);
+    });
 
     return {
       year:  { stem: ys, branch: yb, k: STEMS[ys] + BRANCHES[yb], h: STEMS_H[ys] + BRANCHES_H[yb] },
@@ -1732,6 +1877,7 @@
       maxKeys: maxKeys,
       primaryKey: primaryKey,
       stem: stem,
+      candidates: candidates,
       topKey: maxKeys[0]
     };
   }
@@ -1745,7 +1891,16 @@
      ===================================================================== */
   var $ = function (id) { return document.getElementById(id); };
 
-  var elDate = $('birth-date');
+  var elYear = $('birth-year');
+  var elMonth = $('birth-month');
+  var elDay = $('birth-day');
+  var elDateHint = $('birth-hint');
+  var elMultiTop = $('multi-pick-top');
+  var elMultiMsgTop = $('multi-msg-top');
+  var elMultiTabsTop = $('multi-tabs-top');
+  var elMultiAmulet = $('multi-pick-amulet');
+  var elMultiMsgAmulet = $('multi-msg-amulet');
+  var elMultiTabsAmulet = $('multi-tabs-amulet');
   var elHour = $('birth-hour');
   var elBtn = $('draw-btn');
   var elChute = $('chute-status');
@@ -1801,6 +1956,7 @@
     res: null,
     date: '',
     hour: 'none',
+    selectedStem: null,
     imgUrl: '',
     fileName: ''
   };
@@ -1829,6 +1985,266 @@
 
   function isValidHour(v) {
     return v === 'none' || /^(0|2|4|6|8|10|12|14|16|18|20|22)$/.test(v || '');
+  }
+
+  /* =====================================================================
+     4-1. 생년월일 3칸 숫자 입력 UI (년 · 월 · 일)
+     - 자동 이동 / 8자리 통째 입력·붙여넣기 / 백스페이스 자연 이동
+     - 없는 날짜·범위 밖 연도·미래 날짜는 alert 없이 인라인 안내
+     ===================================================================== */
+  function dateDigits(v) {
+    return String(v == null ? '' : v).replace(/\D/g, '');
+  }
+
+  var DATE_PARTS = {
+    y: { key: 'y', el: elYear, max: 4, prev: null, next: function () { return elMonth; } },
+    m: { key: 'm', el: elMonth, max: 2, prev: function () { return elYear; }, next: function () { return elDay; } },
+    d: { key: 'd', el: elDay, max: 2, prev: function () { return elMonth; }, next: null }
+  };
+  var DATE_PART_LIST = [DATE_PARTS.y, DATE_PARTS.m, DATE_PARTS.d];
+
+  function dateFocus(el) {
+    try { el.focus(); } catch (e) {}
+  }
+
+  function dateHintSet(msg, isError) {
+    if (!elDateHint) return;
+    elDateHint.textContent = msg || '';
+    elDateHint.classList.toggle('is-error', !!isError);
+  }
+
+  function dateMarksClear() {
+    DATE_PART_LIST.forEach(function (p) {
+      p.el.classList.remove('is-invalid');
+      delete p.el.dataset.padded;
+    });
+  }
+
+  function setDateFields(dateStr) {
+    var p = String(dateStr || '').split('-');
+    elYear.value = p[0] || '';
+    elMonth.value = p[1] || '';
+    elDay.value = p[2] || '';
+    dateMarksClear();
+    dateHintSet('', false);
+  }
+
+  function getDateStr() {
+    var y = elYear.value, m = elMonth.value, d = elDay.value;
+    if (y.length === 4 && m.length === 2 && d.length === 2) return y + '-' + m + '-' + d;
+    return '';
+  }
+
+  function dateProblem() {
+    var y = elYear.value, m = elMonth.value, d = elDay.value;
+    if (y.length === 4 && (y < '1920' || y > '2030')) {
+      return { kind: 'invalid', msg: '연도는 1920~2030년 사이로 넣어 줘!', focus: elYear };
+    }
+    if (m.length === 2 && (m < '01' || m > '12')) {
+      return { kind: 'invalid', msg: '달은 01~12 사이로 넣어 줘!', focus: elMonth };
+    }
+    if (y.length !== 4) {
+      return { kind: 'incomplete', msg: '태어난 해 4자리를 넣어 줘! 예) 1998', focus: elYear };
+    }
+    if (m.length !== 2) {
+      return { kind: 'incomplete', msg: '태어난 달 2자리를 넣어 줘! 예) 02', focus: elMonth };
+    }
+    if (d.length !== 2) {
+      return { kind: 'incomplete', msg: '태어난 날 2자리를 넣어 줘! 예) 13', focus: elDay };
+    }
+    var ds = y + '-' + m + '-' + d;
+    if (!isValidDateStr(ds)) {
+      return { kind: 'invalid', msg: '그 달에는 없는 날이야! 날짜를 다시 확인해 줘', focus: elDay };
+    }
+    if (ds > todayStr()) {
+      return { kind: 'invalid', msg: '오늘 이후 날짜는 생년월일이 될 수 없어! 다시 확인해 줘', focus: elDay };
+    }
+    return { kind: 'ok', msg: '', focus: null };
+  }
+
+  function showDateProblem(p, revealIncomplete) {
+    if (!p || p.kind === 'ok') {
+      DATE_PART_LIST.forEach(function (part) { part.el.classList.remove('is-invalid'); });
+      dateHintSet('', false);
+      return;
+    }
+    if (p.kind === 'incomplete' && !revealIncomplete) {
+      DATE_PART_LIST.forEach(function (part) { part.el.classList.remove('is-invalid'); });
+      dateHintSet('', false);
+      return;
+    }
+    DATE_PART_LIST.forEach(function (part) {
+      part.el.classList.toggle('is-invalid', part.el === p.focus);
+    });
+    dateHintSet(p.msg, true);
+  }
+
+  function onDateEdited() {
+    var p = dateProblem();
+    showDateProblem(p, false);
+    if (p.kind === 'ok' && state.res) draw({ scroll: false });
+  }
+
+  function focusNextDatePart(part) {
+    var next = part.next ? part.next() : null;
+    if (next) dateFocus(next);
+  }
+
+  function applyBulkDateDigits(part, digits) {
+    digits = dateDigits(digits);
+    if (!digits) return false;
+    if (digits.length >= 8) {
+      elYear.value = digits.slice(0, 4);
+      elMonth.value = digits.slice(4, 6);
+      elDay.value = digits.slice(6, 8);
+      onDateEdited();
+      dateFocus(elDay);
+      return true;
+    }
+    if (part.key === 'y' && digits.length > 4) {
+      elYear.value = digits.slice(0, 4);
+      var rem = digits.slice(4);
+      if (rem.length >= 2) {
+        elMonth.value = rem.slice(0, 2);
+        rem = rem.slice(2);
+        if (rem.length >= 1) elDay.value = rem.slice(0, 2);
+      } else if (rem.length === 1) {
+        elMonth.value = rem;
+      }
+      onDateEdited();
+      if (elDay.value.length === 2) dateFocus(elDay); else dateFocus(elMonth);
+      return true;
+    }
+    if (part.key === 'm' && digits.length > 2) {
+      elMonth.value = digits.slice(0, 2);
+      elDay.value = digits.slice(2, 4);
+      onDateEdited();
+      dateFocus(elDay);
+      return true;
+    }
+    if (part.key === 'd' && digits.length > 2) {
+      elDay.value = digits.slice(0, 2);
+      onDateEdited();
+      return true;
+    }
+    return false;
+  }
+
+  function handleDatePartInput(part) {
+    var el = part.el;
+    var digits = dateDigits(el.value);
+    delete el.dataset.padded;
+
+    if (digits.length > part.max) {
+      if (applyBulkDateDigits(part, digits)) {
+        DATE_PART_LIST.forEach(function (p) { delete p.el.dataset.padded; });
+        return;
+      }
+    }
+    if (digits !== el.value) el.value = digits;
+
+    if (part.key === 'y') {
+      if (digits.length >= 4) {
+        el.value = digits.slice(0, 4);
+        onDateEdited();
+        if (dateProblem().kind !== 'invalid') focusNextDatePart(part);
+        return;
+      }
+      onDateEdited();
+      return;
+    }
+    if (part.key === 'm') {
+      if (digits.length === 1 && digits > '1') {
+        el.value = '0' + digits;
+        el.dataset.padded = '1';
+        onDateEdited();
+        if (el.value >= '01' && el.value <= '12') focusNextDatePart(part);
+        return;
+      }
+      if (digits.length === 2) {
+        onDateEdited();
+        if (el.value >= '01' && el.value <= '12') focusNextDatePart(part);
+        return;
+      }
+      onDateEdited();
+      return;
+    }
+    /* day */
+    if (digits.length === 1 && digits > '3') {
+      el.value = '0' + digits;
+      el.dataset.padded = '1';
+      onDateEdited();
+      return;
+    }
+    onDateEdited();
+  }
+
+  function handleDatePartKeydown(part, ev) {
+    if (ev.key !== 'Backspace') return;
+    var el = part.el;
+    var prev = part.prev ? part.prev() : null;
+    var atStart = (el.selectionStart === 0 && el.selectionEnd === 0);
+    var isEmpty = el.value === '';
+    var wasPadded = el.dataset.padded === '1';
+    if (prev && (isEmpty || atStart || wasPadded)) {
+      ev.preventDefault();
+      if (wasPadded) { el.value = ''; delete el.dataset.padded; }
+      if (wasPadded) onDateEdited();
+      try { prev.focus(); prev.select(); } catch (e) { dateFocus(prev); }
+      return;
+    }
+    if (!prev && wasPadded) {
+      ev.preventDefault();
+      el.value = '';
+      delete el.dataset.padded;
+      onDateEdited();
+    }
+  }
+
+  function handleDatePartPaste(part, ev) {
+    var text = '';
+    try {
+      var cd = ev.clipboardData || window.clipboardData;
+      if (cd) text = cd.getData('text') || cd.getData('Text') || '';
+    } catch (e) {}
+    if (!text) return;
+    var digits = dateDigits(text);
+    if (!digits) return;
+    ev.preventDefault();
+    DATE_PART_LIST.forEach(function (p) { delete p.el.dataset.padded; });
+    if (digits.length >= 8 || digits.length > part.max) {
+      applyBulkDateDigits(part, digits);
+    } else {
+      part.el.value = digits;
+      handleDatePartInput(part);
+    }
+  }
+
+  function bindDateParts() {
+    DATE_PART_LIST.forEach(function (part) {
+      part.el.addEventListener('input', function () { handleDatePartInput(part); });
+      part.el.addEventListener('keydown', function (ev) { handleDatePartKeydown(part, ev); });
+      part.el.addEventListener('paste', function (ev) { handleDatePartPaste(part, ev); });
+      part.el.addEventListener('focus', function () { try { part.el.select(); } catch (e) {} });
+      /* 이미 숫자가 들어 있는 칸을 다시 눌렀을 때도 전체 선택 → 바로 새 숫자로 교체 */
+      part.el.addEventListener('mousedown', function (ev) {
+        if (document.activeElement === part.el) {
+          ev.preventDefault();
+          try { part.el.select(); } catch (e) {}
+        }
+      });
+      part.el.addEventListener('click', function () {
+        var v0 = part.el.value;
+        try {
+          if (document.activeElement === part.el && part.el.selectionStart === part.el.selectionEnd) part.el.select();
+        } catch (e) {}
+        setTimeout(function () {
+          try {
+            if (document.activeElement === part.el && part.el.value === v0 && part.el.selectionStart === part.el.selectionEnd) part.el.select();
+          } catch (e) {}
+        }, 0);
+      });
+    });
   }
 
   var toastTimer = null;
@@ -1860,18 +2276,30 @@
     (window.requestAnimationFrame || function (fn) { setTimeout(function () { fn(Date.now()); }, 16); })(step);
   }
 
-  function buildShareUrl(dateStr, hourVal) {
+  function buildShareUrl(dateStr, hourVal, stemVal) {
     var base;
     if (location.protocol === 'http:' || location.protocol === 'https:') {
       base = location.origin + location.pathname;
     } else {
       base = location.href.split('?')[0].split('#')[0];
     }
-    return base + '?d=' + encodeURIComponent(dateStr) + '&h=' + encodeURIComponent(hourVal);
+    var url = base + '?d=' + encodeURIComponent(dateStr) + '&h=' + encodeURIComponent(hourVal);
+    if (stemVal !== null && stemVal !== undefined && stemVal !== '') {
+      url += '&s=' + encodeURIComponent(String(stemVal));
+    }
+    return url;
   }
 
-  function shareTextOf(res) {
-    var d = STEM_DATA[res.stem];
+  function getSelectedStem() {
+    if (!state.res) return null;
+    var s = state.selectedStem;
+    if (s !== null && s !== undefined && state.res.candidates.indexOf(s) !== -1) return s;
+    return state.res.stem;
+  }
+
+  function shareTextOf(res, selStem) {
+    var s = (selStem !== null && selStem !== undefined) ? selStem : res.stem;
+    var d = STEM_DATA[s];
     return '나 지금 ' + d.kor + '(' + d.nick + ') 충전이 필요하대! 꽃분이 자판기 해 보기';
   }
 
@@ -1935,17 +2363,17 @@
     });
   }
 
-  function buildLead(res) {
-    var k = res.primaryKey;
+  function buildLead(res, selKey) {
+    var k = selKey || res.primaryKey;
     var minPct = pctOf(res, k);
     var maxPct = pctOf(res, res.topKey);
     var lead = '';
 
     if (res.minKeys.length > 1) {
       if (minPct === 0) {
-        lead = joinLabels(res.minKeys) + ' 기운이 나란히 <b>0%</b>… 완전 방전 상태예요! 그중 <b>' + ELEMENT[k].label + '</b> 기운부터 먼저 충전해 볼게요!';
+        lead = joinLabels(res.minKeys) + ' 기운이 나란히 <b>0%</b>… 완전 방전 상태예요! 지금은 <b>' + ELEMENT[k].label + '</b> 기운을 충전해 볼게요!';
       } else {
-        lead = joinLabels(res.minKeys) + ' 기운이 나란히 <b>' + minPct + '%</b>로 가장 부족해요. 그중 <b>' + ELEMENT[k].label + '</b> 기운부터 먼저 충전해 볼게요!';
+        lead = joinLabels(res.minKeys) + ' 기운이 나란히 <b>' + minPct + '%</b>로 가장 부족해요. 지금은 <b>' + ELEMENT[k].label + '</b> 기운을 충전해 볼게요!';
       }
     } else if (minPct === 0) {
       lead = '지금 <b>' + ELEMENT[k].label + '</b> 기운이 <b>0%</b>… 완전 방전 상태예요!';
@@ -1961,9 +2389,10 @@
     return lead;
   }
 
-  function buildBalanceHtml(res) {
-    var kEl = ELEMENT[res.primaryKey];
-    var d = STEM_DATA[res.stem];
+  function buildBalanceHtml(res, selStem) {
+    var s = (selStem !== null && selStem !== undefined) ? selStem : res.stem;
+    var d = STEM_DATA[s];
+    var kEl = ELEMENT[d.el];
     var yinPct = Math.round(res.yin / res.total * 100);
     var yangPct = 100 - yinPct;
     var head = '음 ' + yinPct + '% · 양 ' + yangPct + '% — ';
@@ -1988,13 +2417,15 @@
       (res.total === 6 ? ' (태어난 시간을 몰라 시주 2글자는 빼고 셌어요.)' : '');
   }
 
-  function buildWhyLead(res) {
-    if (res.yang < res.yin) return '지금은 잔잔한 기운(음)이 더 많아요. 그래서 크고 힘 있게 뻗어 주는 큰 기운(양)을 골랐어요.';
-    if (res.yang === res.yin) return '음과 양이 딱 반반이에요. 균형을 맞추려고 먼저 큰 기운(양)을 골랐어요.';
-    return '지금은 힘찬 기운(양)이 더 많아요. 그래서 조용히 스며드는 작은 기운(음)을 골랐어요.';
+  function buildWhyLead(res, selStem) {
+    var multi = res.candidates && res.candidates.length > 1;
+    var tail = multi ? '을 후보로 골라 두었어요. 부족한 기운끼리 탭에서 원하는 쪽을 골라 봐!' : '을 골랐어요.';
+    if (res.yang < res.yin) return '지금은 잔잔한 기운(음)이 더 많아요. 그래서 크고 힘 있게 뻗어 주는 큰 기운(양)' + tail;
+    if (res.yang === res.yin) return '음과 양이 딱 반반이에요. 균형을 맞추려고 먼저 큰 기운(양)' + tail;
+    return '지금은 힘찬 기운(양)이 더 많아요. 그래서 조용히 스며드는 작은 기운(음)' + tail;
   }
 
-  function renderBalance(res) {
+  function renderBalance(res, selStem) {
     var yinPct = Math.round(res.yin / res.total * 100);
     var yangPct = 100 - yinPct;
     if (elBalYinN) elBalYinN.textContent = String(res.yin);
@@ -2003,17 +2434,65 @@
     if (elBalFillYang) elBalFillYang.style.width = yangPct + '%';
     if (elBalYinLabel) elBalYinLabel.classList.toggle('is-short', res.yin < res.yang);
     if (elBalYangLabel) elBalYangLabel.classList.toggle('is-short', res.yang < res.yin);
-    if (elBalanceNote) elBalanceNote.innerHTML = buildBalanceHtml(res);
+    if (elBalanceNote) elBalanceNote.innerHTML = buildBalanceHtml(res, selStem);
     if (elBalance) {
       elBalance.setAttribute('aria-label', '음양 밸런스: 음 ' + res.yin + ' · 양 ' + res.yang + '. ' + elBalanceNote.textContent);
     }
   }
 
+  /* 멀티 선택 탭·안내 렌더 (동률 최소 오행이 2개 이상일 때만) */
+  function renderMultiPicks(res, selStem) {
+    var multi = res.candidates && res.candidates.length > 1;
+    if (!multi) {
+      if (elMultiTop) elMultiTop.hidden = true;
+      if (elMultiAmulet) elMultiAmulet.hidden = true;
+      return;
+    }
+    var elTxt = res.minKeys.map(function (k) { return ELEMENT[k].kor + ' ' + pctOf(res, k) + '%'; }).join(' · ');
+    var msgHtml = '부족한 기운이 <b>' + res.candidates.length + '개</b> 같아요! <span class="multi-el">(' + elTxt + ')</span><br>원하는 걸 골라 봐';
+    var subHtml = '<span class="multi-pick-sub">고른 십간으로 진단·배경화면·공유 문구가 다 바뀌어! 둘 다 번갈아 저장해도 돼 🐹</span>';
+    var tabHtml = res.candidates.map(function (c) {
+      var sd = STEM_DATA[c];
+      var on = (c === selStem);
+      return '<button type="button" class="multi-tab" role="tab" data-stem="' + c + '" aria-selected="' + (on ? 'true' : 'false') + '">' +
+        '<span class="mt-kor">' + sd.kor + '</span><span class="mt-sep" aria-hidden="true">·</span><span class="mt-nick">' + sd.nick + '</span>' +
+        '</button>';
+    }).join('');
+
+    if (elMultiTop && elMultiMsgTop && elMultiTabsTop) {
+      elMultiTop.hidden = false;
+      elMultiMsgTop.innerHTML = msgHtml;
+      elMultiTabsTop.innerHTML = tabHtml;
+    }
+    if (elMultiAmulet && elMultiMsgAmulet && elMultiTabsAmulet) {
+      elMultiAmulet.hidden = false;
+      elMultiMsgAmulet.innerHTML = msgHtml + subHtml;
+      elMultiTabsAmulet.innerHTML = tabHtml;
+    }
+  }
+
+  function selectStem(s) {
+    if (!state.res) return;
+    if (state.res.candidates.indexOf(s) === -1) return;
+    if (getSelectedStem() === s) return;
+    state.selectedStem = s;
+    paint(state.res, false);
+    try {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        history.replaceState(null, '', buildShareUrl(state.date, state.hour, s));
+      }
+    } catch (e) {}
+    toast(STEM_DATA[s].kor + '(' + STEM_DATA[s].nick + ') 충전으로 바꿨어! 🐹');
+  }
+
   function paint(res, animate) {
+    var multi = res.candidates && res.candidates.length > 1;
     var s = res.stem;
+    if (state.selectedStem !== null && state.selectedStem !== undefined && res.candidates.indexOf(state.selectedStem) !== -1) {
+      s = state.selectedStem;
+    }
     var d = STEM_DATA[s];
-    var k = res.primaryKey;
-    var e = ELEMENT[k];
+    var k = d.el;
     var minPct = pctOf(res, k);
 
     elChip.textContent = '일주 ' + res.day.k + '(' + res.day.h + ')';
@@ -2026,15 +2505,16 @@
     elIlgan.textContent = '일간 ' + STEMS[ds] + '(' + STEMS_H[ds] + '·' + ELEMENT[STEM_EL[ds]].kor + '·' + (STEM_YANG[ds] ? '양' : '음') + ') · ' + ILGAN_LINES[ds];
 
     renderBatteries(res, animate);
-    renderBalance(res);
+    renderBalance(res, s);
+    renderMultiPicks(res, s);
 
     elDiagTitle.textContent = d.title;
-    elDiagLead.innerHTML = buildLead(res);
+    elDiagLead.innerHTML = buildLead(res, k);
     elDiagBody.textContent = d.body;
     elWhy.hidden = false;
     elWhyTitle.textContent = '왜 ' + d.kor + '(' + d.han + ') 충전이 필요할까요?';
     elWhyCalc.innerHTML = buildWhyCalc(res);
-    elWhyLead.textContent = buildWhyLead(res);
+    elWhyLead.textContent = buildWhyLead(res, s);
     elWhyText.textContent = d.why;
     elMission.hidden = false;
     elMission.innerHTML = '<b>🌤 오늘의 충전 미션</b> · ' + d.mission;
@@ -2063,10 +2543,14 @@
     state.imgUrl = d.img;
     state.fileName = d.filename;
 
-    /* 진열창 미니 카드 하이라이트 (십간 10종 중 추천 1장에 '충전!' 불) */
+    /* 진열창 미니 카드 하이라이트 — 동률 최소 오행 후보 전부에 '충전!' 불, 지금 고른 카드는 picked */
+    var candMap = {};
+    res.candidates.forEach(function (c) { candMap[String(c)] = true; });
     var cards = document.querySelectorAll('.mini-card');
     for (var i = 0; i < cards.length; i++) {
-      cards[i].classList.toggle('active', cards[i].getAttribute('data-stem') === String(s));
+      var cs = cards[i].getAttribute('data-stem');
+      cards[i].classList.toggle('active', !!candMap[cs]);
+      cards[i].classList.toggle('picked', multi && cs === String(s));
     }
 
     elChute.textContent = d.kor + '(' + d.nick + ') ' + minPct + '% · 꽃분이 부적 나왔어요!';
@@ -2082,6 +2566,9 @@
 
   function paintIdle() {
     state.res = null;
+    state.selectedStem = null;
+    if (elMultiTop) elMultiTop.hidden = true;
+    if (elMultiAmulet) elMultiAmulet.hidden = true;
 
     elChip.textContent = '아직 안 뽑았어요';
     ['year', 'month', 'day', 'hour'].forEach(function (key) {
@@ -2146,20 +2633,18 @@
 
   function draw(opts) {
     opts = opts || {};
-    var dateStr = elDate.value;
+    var dateStr = getDateStr();
     var hourVal = elHour.value || 'none';
 
-    if (!isValidDateStr(dateStr)) {
-      toast('생년월일을 먼저 골라 줘! 🐹');
-      return false;
-    }
-    if (dateStr > todayStr()) {
-      toast('오늘 이후 날짜는 아직 안 돼! 생년월일을 다시 확인해 줘 😅');
+    var prob = dateProblem();
+    if (prob.kind !== 'ok') {
+      showDateProblem(prob, true);
       return false;
     }
 
     var res = calcSaju(dateStr, hourVal);
     state.res = res;
+    state.selectedStem = res.stem;
     state.date = dateStr;
     state.hour = hourVal;
 
@@ -2375,8 +2860,9 @@
 
   function doShare() {
     if (!state.res) { toast('먼저 생년월일 넣고 부적을 뽑아 줘! 🐹'); return; }
-    var text = shareTextOf(state.res);
-    var url = buildShareUrl(state.date, state.hour);
+    var sel = getSelectedStem();
+    var text = shareTextOf(state.res, sel);
+    var url = buildShareUrl(state.date, state.hour, state.res.candidates.length > 1 ? sel : null);
     var full = text + '\n' + url;
 
     if (navigator.share) {
@@ -2397,7 +2883,8 @@
 
   function doCopy() {
     if (!state.res) { toast('먼저 생년월일 넣고 부적을 뽑아 줘! 🐹'); return; }
-    var full = shareTextOf(state.res) + '\n' + buildShareUrl(state.date, state.hour);
+    var sel = getSelectedStem();
+    var full = shareTextOf(state.res, sel) + '\n' + buildShareUrl(state.date, state.hour, state.res.candidates.length > 1 ? sel : null);
     copyText(full).then(function (ok) {
       toast(ok ? '결과 문구 + 링크 복사 완료! 친구한테 붙여넣어 봐 📋' : '복사가 안 됐어… 길게 눌러 직접 복사해 줘 🙏');
     });
@@ -2453,8 +2940,8 @@
     } catch (e) {}
     applyTheme();
 
-    /* 날짜 max = 오늘 */
-    try { elDate.max = todayStr(); } catch (e) {}
+    /* 생년월일 3칸 입력 이벤트 연결 */
+    bindDateParts();
 
     /* URL 파라미터(공유 링크) → 저장된 값 순서로 복원 */
     var params = {};
@@ -2462,6 +2949,7 @@
       var sp = new URLSearchParams(location.search);
       params.d = sp.get('d');
       params.h = sp.get('h');
+      params.s = sp.get('s');
     } catch (e) {}
 
     var savedD = null, savedH = null;
@@ -2482,15 +2970,20 @@
     }
 
     if (d && d <= todayStr()) {
-      elDate.value = d;
+      setDateFields(d);
       elHour.value = h;
       state.date = d;
       state.hour = h;
       var res = calcSaju(d, h);
       state.res = res;
+      var sharedStem = NaN;
+      if (fromShare && params.s !== null && params.s !== undefined && params.s !== '') sharedStem = Number(params.s);
+      state.selectedStem = (!isNaN(sharedStem) && res.candidates.indexOf(sharedStem) !== -1) ? sharedStem : res.stem;
       paint(res, true);
       if (fromShare) {
-        elChute.textContent = '공유받은 결과를 보고 있어요! 내 생년월일로 다시 뽑아 봐 🐹';
+        elChute.textContent = state.selectedStem !== res.stem
+          ? '공유받은 결과(' + STEM_DATA[state.selectedStem].kor + ')를 보고 있어요! 내 생년월일로 다시 뽑아 봐 🐹'
+          : '공유받은 결과를 보고 있어요! 내 생년월일로 다시 뽑아 봐 🐹';
       }
     }
 
@@ -2500,9 +2993,10 @@
       void elBtn.offsetWidth;
       elBtn.classList.add('shaking');
 
-      var dVal = elDate.value;
-      if (!isValidDateStr(dVal) || dVal > todayStr()) {
-        draw({ scroll: false }); /* 토스트 안내 */
+      var prob = dateProblem();
+      if (prob.kind !== 'ok') {
+        showDateProblem(prob, true);
+        if (prob.focus) dateFocus(prob.focus);
         return;
       }
       elChute.textContent = '드르륵… 오행 배터리 계산 중!';
@@ -2513,11 +3007,47 @@
     });
 
     /* 생년월일·시간 바꾸면 이미 뽑았을 때 자동으로 다시 계산 */
-    function onInputChange() {
-      if (state.res) draw({ scroll: false });
+    elHour.addEventListener('change', function () {
+      if (!state.res) return;
+      if (dateProblem().kind === 'ok') draw({ scroll: false });
+    });
+
+    /* 진열창 미니 카드: 불 켜진(부족 오행 후보) 카드를 누르면 그 십간으로 바로 전환 */
+    function onMiniPick(card) {
+      var st = Number(card.getAttribute('data-stem'));
+      if (!state.res) { toast('생년월일 넣고 먼저 뽑아 봐! 🐹'); return; }
+      if (state.res.candidates.indexOf(st) !== -1) {
+        selectStem(st);
+      } else {
+        var names = state.res.candidates.map(function (c) { return STEM_DATA[c].kor; }).join('·');
+        var stKor = STEM_DATA[st].kor;
+        var lastCode = stKor.charCodeAt(stKor.length - 1) - 0xAC00;
+        var particle = (lastCode >= 0 && lastCode % 28 > 0) ? '은' : '는';
+        toast(stKor + particle + ' 지금 넉넉해! 불 켜진 ' + names + ' 중에서 골라 봐 🐹');
+      }
     }
-    elDate.addEventListener('change', onInputChange);
-    elHour.addEventListener('change', onInputChange);
+    var miniCards = document.querySelectorAll('.mini-card');
+    for (var ci = 0; ci < miniCards.length; ci++) {
+      (function (card) {
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('click', function () { onMiniPick(card); });
+        card.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onMiniPick(card); }
+        });
+      })(miniCards[ci]);
+    }
+
+    /* 멀티 선택 탭(결과 상단 · 배경화면 카드) 클릭 → 즉시 전환 */
+    [elMultiTabsTop, elMultiTabsAmulet].forEach(function (box) {
+      if (!box) return;
+      box.addEventListener('click', function (ev) {
+        var t = ev.target;
+        while (t && t !== box && !(t.classList && t.classList.contains('multi-tab'))) t = t.parentNode;
+        if (!t || t === box) return;
+        selectStem(Number(t.getAttribute('data-stem')));
+      });
+    });
 
     /* 저장 버튼: a[download] 기본 동작 대신 안전한 Blob 저장 */
     elSave.addEventListener('click', function (ev) {
