@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>꽃분이의 십간 오행 배터리 &amp; 맞춤 부적 자판기</title>
+<meta name="description" content="생년월일만 넣으면 내 십간 오행(목·화·토·금·수) 배터리와 음·양 밸런스를 %로 보여 주고, 부족한 기운에 딱 맞는 십간 10종(갑목~계수) 꽃분이 폰배경을 바로 저장할 수 있어요. 무료 · 설치 없음 · 서버비 0원.">
+<meta name="author" content="꽃분이 @my_name_kkotbun">
+<meta name="theme-color" content="#EED4B8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211613" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<!-- ===== 공유 미리보기 (카톡 · 인스타 · 스레드) — GitHub Pages 절대 주소 반영 완료 ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="꽃분이의 십간 오행 배터리 &amp; 맞춤 부적 자판기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="꽃분이의 십간 오행 배터리 &amp; 맞춤 부적 자판기">
+<meta property="og:description" content="나 지금 정화(작은 촛불) 충전이 필요하대! 생년월일 넣고 내 십간 오행 배터리 확인 + 부족한 기운에 딱 맞는 꽃분이 폰배경 10종 저장하기">
+<meta property="og:image" content="https://my-name-kkotbun.github.io/kkotbun-vending/assets/og_cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="꽃분이의 십간 오행 배터리와 맞춤 부적 자판기 미리보기 (십간 10종)">
+<meta property="og:url" content="https://my-name-kkotbun.github.io/kkotbun-vending/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="꽃분이의 십간 오행 배터리 &amp; 맞춤 부적 자판기">
+<meta name="twitter:description" content="나 지금 정화(작은 촛불) 충전이 필요하대! 생년월일 넣고 내 십간 오행 배터리 확인 + 꽃분이 폰배경 10종 저장하기">
+<meta name="twitter:image" content="https://my-name-kkotbun.github.io/kkotbun-vending/assets/og_cover.jpg">
+
+<link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<style>
+  /* ==========================================================================
+     꽃분이의 십간(10종) 오행 배터리 & 맞춤 부적 자판기
+     - 동화풍 테라코타-비스킷 자판기 감성 (라이트·다크 모드 / 테마 수동 전환)
+     - 외부 CDN 0 · 외부 폰트 0 (자체 서브셋 1개 + 시스템 폰트 폴백)
+     ========================================================================== */
+
+  @font-face {
+    font-family: "KkotbunDisplay";
+    src: url("assets/fonts/Jua-subset.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    color-scheme: light;
+    --ground: #EED4B8;
+    --ground-deep: #E1BE99;
+    --cabinet: #FBF1E3;
+    --cabinet-hi: #FFF9EF;
+    --cabinet-shade: #E3C29F;
+    --awning: #C96F53;
+    --awning-dark: #A55339;
+    --trim: #3A251D;
+    --text: #3A251D;
+    --muted: #705347;
+    --slot-bg: #2E1D17;
+    --glass-top: rgba(255, 250, 240, 0.72);
+    --glass-bot: rgba(235, 210, 180, 0.42);
+    --bulb: #FFE596;
+    --wood: #5C8C59;
+    --fire: #D9644A;
+    --earth: #C48B2F;
+    --metal: #74859E;
+    --water: #417CB3;
+    --wood-soft: #DDEBD6;
+    --fire-soft: #F8DCD3;
+    --earth-soft: #F3E3C3;
+    --metal-soft: #DFE4EC;
+    --water-soft: #D4E4F3;
+    --yin: #6E78B8;
+    --yang: #D98A2B;
+    --yin-soft: #E2E5F5;
+    --yang-soft: #F9E3C0;
+    --shadow: 0 10px 0 rgba(58, 37, 29, 0.16);
+    --soft-shadow: 0 6px 18px rgba(58, 37, 29, 0.14);
+    --radius: 26px;
+    --focus: #C96F53;
+    --alert: #A55339;
+    --cta-insta-a: #FFE4D8;
+    --cta-insta-b: #FFD3E1;
+    --cta-littly-a: #FFF1CB;
+    --cta-littly-b: #FFE1B8;
+    --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", "Segoe UI", Roboto, sans-serif;
+    --font-display: "KkotbunDisplay", "Jua", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #211613;
+      --ground-deep: #180F0C;
+      --cabinet: #31211C;
+      --cabinet-hi: #3B2923;
+      --cabinet-shade: #1A110E;
+      --awning: #9B4D36;
+      --awning-dark: #7A3925;
+      --trim: #120B09;
+      --text: #F7ECDC;
+      --muted: #CBB3A0;
+      --slot-bg: #140C09;
+      --glass-top: rgba(255, 232, 198, 0.14);
+      --glass-bot: rgba(20, 12, 9, 0.45);
+      --bulb: #FFD36B;
+      --wood: #8FBE8A;
+      --fire: #F0836A;
+      --earth: #E5B55C;
+      --metal: #A7B7CC;
+      --water: #74A9DA;
+      --wood-soft: #2F3D2C;
+      --fire-soft: #452A24;
+      --earth-soft: #44361F;
+      --metal-soft: #2E3540;
+      --water-soft: #243648;
+      --yin: #A2ACEA;
+      --yang: #F2B65C;
+      --yin-soft: #2C3150;
+      --yang-soft: #46351C;
+      --shadow: 0 10px 0 rgba(0, 0, 0, 0.42);
+      --soft-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --focus: #F0836A;
+      --alert: #FFB39B;
+      --cta-insta-a: #5A2F3C;
+      --cta-insta-b: #4A2A3E;
+      --cta-littly-a: #5B4526;
+      --cta-littly-b: #4B3820;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #211613;
+    --ground-deep: #180F0C;
+    --cabinet: #31211C;
+    --cabinet-hi: #3B2923;
+    --cabinet-shade: #1A110E;
+    --awning: #9B4D36;
+    --awning-dark: #7A3925;
+    --trim: #120B09;
+    --text: #F7ECDC;
+    --muted: #CBB3A0;
+    --slot-bg: #140C09;
+    --glass-top: rgba(255, 232, 198, 0.14);
+    --glass-bot: rgba(20, 12, 9, 0.45);
+    --bulb: #FFD36B;
+    --wood: #8FBE8A;
+    --fire: #F0836A;
+    --earth: #E5B55C;
+    --metal: #A7B7CC;
+    --water: #74A9DA;
+    --wood-soft: #2F3D2C;
+    --fire-soft: #452A24;
+    --earth-soft: #44361F;
+    --metal-soft: #2E3540;
+    --water-soft: #243648;
+    --yin: #A2ACEA;
+    --yang: #F2B65C;
+    --yin-soft: #2C3150;
+    --yang-soft: #46351C;
+    --shadow: 0 10px 0 rgba(0, 0, 0, 0.42);
+    --soft-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --focus: #F0836A;
+    --alert: #FFB39B;
+    --cta-insta-a: #5A2F3C;
+    --cta-insta-b: #4A2A3E;
+    --cta-littly-a: #5B4526;
+    --cta-littly-b: #4B3820;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.28) 0 2px, transparent 3px),
+      radial-gradient(circle at 86% 22%, rgba(255, 255, 255, 0.22) 0 2px, transparent 3px),
+      radial-gradient(circle at 20% 78%, rgba(201, 111, 83, 0.12) 0 3px, transparent 4px);
+    background-size: 160px 160px;
+  }
+
+  a { color: inherit; }
+  button { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 14px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 상단 바 ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 2px 10px;
+  }
+  .topbar-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--cabinet);
+    border: 2px solid var(--trim);
+    border-radius: 999px;
+    padding: 5px 12px;
+    box-shadow: 0 2px 0 rgba(58, 37, 29, 0.16);
+  }
+  .theme-btn {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--cabinet);
+    border: 2px solid var(--trim);
+    border-radius: 999px;
+    padding: 5px 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(58, 37, 29, 0.16);
+    white-space: nowrap;
+  }
+  .theme-btn:active { transform: translateY(2px); box-shadow: none; }
+
+  /* ── 레이아웃 ── */
+  .layout { display: flex; flex-direction: column; gap: 16px; }
+
+  @media (min-width: 960px) {
+    .page { padding: 22px 24px 56px; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .machine-col { position: sticky; top: 18px; }
+  }
+
+  /* ── 자판기 본체 ── */
+  .machine {
+    background: var(--cabinet);
+    border: 4px solid var(--trim);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .marquee {
+    background: var(--awning);
+    color: #FFF8EE;
+    padding: 12px 14px 14px;
+    border-bottom: 4px solid var(--trim);
+    position: relative;
+  }
+  .bulbs {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 6px 10px;
+  }
+  .bulb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bulb);
+    border: 2px solid var(--trim);
+    box-shadow: 0 0 8px rgba(255, 229, 150, 0.9);
+    animation: twinkle 1.9s ease-in-out infinite;
+  }
+  .bulb:nth-child(even) { animation-delay: 0.95s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.88); }
+  }
+  .marquee-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #FFF8EE;
+    box-shadow: 0 3px 0 rgba(58, 37, 29, 0.28);
+    flex-shrink: 0;
+    background: #FFF9EF;
+  }
+  .marquee h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(18px, 5.8vw, 25px);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 0 rgba(58, 37, 29, 0.28);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .marquee p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #FFF3E0;
+    text-align: left;
+  }
+
+  /* ── 유리 진열창 (십간 10종 · 5×2) ── */
+  .window {
+    margin: 12px 12px 0;
+    padding: 10px 10px 12px;
+    border: 3px solid var(--trim);
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--glass-top), var(--glass-bot));
+    position: relative;
+    overflow: hidden;
+  }
+  .window-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px 8px;
+  }
+  .window-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .window-hint { font-size: 10.5px; color: var(--muted); font-weight: 700; text-align: right; }
+
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 5px;
+    row-gap: 11px;
+    align-items: end;
+    padding-top: 13px;
+  }
+  .mini-card {
+    position: relative;
+    background: #FFF9EF;
+    border: 2px solid var(--trim);
+    border-radius: 10px;
+    padding: 2px;
+    box-shadow: 0 3px 0 rgba(58, 37, 29, 0.18);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .mini-card img {
+    width: 100%;
+    aspect-ratio: 1080 / 2340;
+    object-fit: cover;
+    border-radius: 7px;
+    display: block;
+    background: #F5E7D2;
+  }
+  .mini-tag {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    line-height: 1.25;
+    color: #3A251D;
+    padding: 2px 0 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+  .mini-badge {
+    display: none;
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--awning);
+    color: #FFF8EE;
+    border: 1.5px solid var(--trim);
+    border-radius: 999px;
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    padding: 0 5px;
+    white-space: nowrap;
+    z-index: 2;
+    box-shadow: 0 2px 0 rgba(58, 37, 29, 0.25);
+  }
+  .mini-card.active {
+    transform: translateY(-3px) scale(1.05);
+    border-color: var(--awning);
+    box-shadow: 0 0 0 2.5px rgba(201, 111, 83, 0.4), 0 5px 0 rgba(58, 37, 29, 0.2);
+    z-index: 2;
+  }
+  .mini-card.active .mini-badge { display: block; animation: badgePop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1); }
+  .mini-card.active .mini-tag { color: var(--alert); }
+  @keyframes badgePop {
+    0% { transform: translateX(-50%) scale(0.4); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 350px) {
+    .window-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .window-hint { text-align: left; }
+  }
+
+  /* ── 조작 패널 ── */
+  .panel {
+    padding: 14px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+    gap: 10px;
+  }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  input[type="date"], select {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 11px;
+    font-size: 15px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--text);
+    background: var(--ground);
+    border: 3px solid var(--trim);
+    border-radius: 14px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input[type="date"] { min-width: 0; }
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%), linear-gradient(135deg, var(--text) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 21px, calc(100% - 12px) 21px;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 30px;
+  }
+  input[type="date"]:focus, select:focus { border-color: var(--awning); }
+
+  .push-btn {
+    width: 100%;
+    min-height: 54px;
+    border: 3.5px solid var(--trim);
+    border-radius: 18px;
+    background: var(--awning);
+    color: #FFF8EE;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 21px;
+    letter-spacing: 0.01em;
+    box-shadow: 0 5px 0 var(--trim);
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+  }
+  .push-btn:hover { background: var(--awning-dark); }
+  .push-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--trim); }
+  .push-btn.shaking { animation: rattle 0.35s ease; }
+  @keyframes rattle {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+  .panel-note {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ── 배출구 ── */
+  .chute {
+    margin: 0 12px 14px;
+    padding: 10px 12px;
+    background: var(--slot-bg);
+    border: 3px solid var(--trim);
+    border-radius: 16px;
+    color: #F7ECDC;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .chute-label {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--bulb);
+    flex-shrink: 0;
+  }
+  #chute-status { text-align: right; line-height: 1.35; }
+
+  /* ── 결과 영역 ── */
+  .result-area { display: flex; flex-direction: column; gap: 16px; }
+
+  .card {
+    background: var(--cabinet);
+    border: 3.5px solid var(--trim);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 12px;
+  }
+  .card.pop { animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes popIn {
+    0% { opacity: 0.2; transform: translateY(18px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .saju-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .saju-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .pillar-chip {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--ground);
+    border: 2px solid var(--trim);
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .pillar-box {
+    background: var(--ground);
+    border: 2.5px solid var(--trim);
+    border-radius: 14px;
+    padding: 7px 3px 6px;
+    text-align: center;
+  }
+  .pillar-box .lbl { font-size: 10px; color: var(--muted); font-weight: 700; line-height: 1.3; }
+  .pillar-box .val {
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1.25;
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+  .pillar-box .val .p-stem { font-weight: 400; }
+  .pillar-box .val .p-branch { font-weight: 400; }
+  .pillar-box .han { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+  .pillar-box.is-day {
+    border-color: var(--awning);
+    box-shadow: 0 0 0 2px rgba(201, 111, 83, 0.32);
+    background: var(--cabinet-hi);
+  }
+  .pillar-box.is-empty .val { color: var(--muted); }
+  .pillar-box.is-empty .han { font-size: 10px; }
+
+  .ilgan-line {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 0 2px;
+  }
+
+  /* ── 오행 배터리 바 ── */
+  .batteries { display: flex; flex-direction: column; gap: 10px; }
+  .bat-row {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr) 46px;
+    align-items: center;
+    gap: 7px;
+  }
+  .bat-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .bat-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--c);
+    border: 2px solid var(--trim);
+    flex-shrink: 0;
+  }
+  .bat-flag {
+    display: none;
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #FFF8EE;
+    background: var(--awning);
+    border: 1.5px solid var(--trim);
+    border-radius: 999px;
+    padding: 0 5px;
+    line-height: 1.55;
+  }
+  .bat-row.is-min .bat-flag { display: inline-block; }
+  .bat-row.is-min .bat-val { color: var(--alert); }
+  .bat-row.is-max .bat-name::after {
+    content: "넉넉";
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--muted);
+    border: 1.5px dashed var(--muted);
+    border-radius: 999px;
+    padding: 0 5px;
+    line-height: 1.55;
+  }
+
+  .bat-shell {
+    position: relative;
+    height: 24px;
+    border: 2.5px solid var(--trim);
+    border-radius: 9px;
+    background: var(--ground);
+    padding: 2px;
+    overflow: hidden;
+  }
+  .bat-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(20% - 1px), rgba(58, 37, 29, 0.12) calc(20% - 1px), rgba(58, 37, 29, 0.12) 20%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .bat-fill {
+    height: 100%;
+    border-radius: 5px;
+    width: 0%;
+    transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  .bat-val {
+    font-size: 13px;
+    font-weight: 800;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .bat-val .num { font-size: 14.5px; }
+
+  /* ── 음(작은 기운) · 양(큰 기운) 밸런스 ── */
+  .balance {
+    margin-top: 12px;
+    padding: 9px 11px 10px;
+    border-radius: 14px;
+    border: 2.5px solid var(--trim);
+    background: var(--ground);
+  }
+  .balance-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .bal-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .bal-label b {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .bal-yin { color: var(--yin); }
+  .bal-yang { color: var(--yang); }
+  .bal-flag {
+    display: none;
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-weight: 800;
+    color: #FFF8EE;
+    background: var(--awning);
+    border: 1.5px solid var(--trim);
+    border-radius: 999px;
+    padding: 0 5px;
+    line-height: 1.55;
+  }
+  .bal-label.is-short .bal-flag { display: inline-block; }
+  .balance-bar {
+    display: flex;
+    height: 20px;
+    padding: 2px;
+    border: 2.5px solid var(--trim);
+    border-radius: 9px;
+    background: var(--cabinet-hi);
+    overflow: hidden;
+  }
+  .bal-fill-yin, .bal-fill-yang {
+    height: 100%;
+    width: 0%;
+    transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bal-fill-yin { background: var(--yin); border-radius: 5px 0 0 5px; }
+  .bal-fill-yang { background: var(--yang); border-radius: 0 5px 5px 0; }
+  .balance-note {
+    margin: 7px 0 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .balance-note b { color: var(--text); }
+
+  /* ── 진단 / 처방전 ── */
+  .diagnosis {
+    margin-top: 14px;
+    padding: 13px 14px 14px;
+    border-radius: 16px;
+    border: 2.5px solid var(--trim);
+    background: var(--ground);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .diag-title {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+  .diag-lead { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
+  .diag-body { margin: 0; font-size: 14.5px; line-height: 1.62; }
+  .diag-body:empty { display: none; }
+
+  /* ── 왜 이 십간이 필요한가요? (계산 근거 + 이유 설명) ── */
+  .why {
+    margin-top: 11px;
+    padding: 10px 12px 11px;
+    border-radius: 12px;
+    background: var(--cabinet-hi);
+    border: 2px solid var(--trim);
+  }
+  .why-title {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 15.5px;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+  .why-calc {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--alert);
+  }
+  .why-calc b { font-weight: 800; }
+  .why-lead {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+  .why-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--text);
+  }
+  .mission {
+    margin-top: 11px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--cabinet-hi);
+    border: 2px dashed var(--trim);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .mission b { font-family: var(--font-display); font-weight: 400; font-size: 14px; }
+  .cheer {
+    display: flex;
+    gap: 9px;
+    align-items: flex-end;
+    margin-top: 13px;
+  }
+  .cheer-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2.5px solid var(--trim);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #FFF9EF;
+  }
+  .cheer-bubble {
+    position: relative;
+    margin: 0;
+    padding: 8px 12px 9px;
+    border-radius: 14px;
+    border: 2.5px solid var(--trim);
+    background: var(--cabinet-hi);
+    font-size: 13.5px;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+  .cheer-bubble::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    bottom: 13px;
+    width: 11px;
+    height: 11px;
+    background: var(--cabinet-hi);
+    border-left: 2.5px solid var(--trim);
+    border-bottom: 2.5px solid var(--trim);
+    transform: rotate(45deg);
+  }
+  .cheer-name {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 800;
+    margin-bottom: 1px;
+  }
+
+  .note {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 10px 0 0;
+  }
+
+  /* ── 맞춤 부적 카드 ── */
+  .amulet-placeholder {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .amulet-placeholder img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 3px solid var(--trim);
+    object-fit: cover;
+    background: #FFF9EF;
+    flex-shrink: 0;
+  }
+  .amulet-placeholder h3 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 18px;
+  }
+  .amulet-placeholder p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+  .amulet-wrap {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 13px;
+    align-items: start;
+  }
+  @media (min-width: 430px) {
+    .amulet-wrap { grid-template-columns: 164px minmax(0, 1fr); gap: 15px; }
+  }
+  .preview-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 3px solid var(--trim);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #FFF9EF;
+    box-shadow: 0 6px 0 rgba(58, 37, 29, 0.2);
+    cursor: zoom-in;
+  }
+  .preview-btn img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1080 / 2340;
+    object-fit: cover;
+  }
+  .preview-size {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(58, 37, 29, 0.72);
+    color: #FFF8EE;
+    letter-spacing: 0.02em;
+  }
+  .preview-zoom {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(58, 37, 29, 0.82);
+    color: #FFF8EE;
+  }
+  .amulet-chip {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--awning);
+    color: #FFF8EE;
+    border: 2px solid var(--trim);
+    margin-bottom: 6px;
+  }
+  .amulet-info h3 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .amulet-info p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+  .amulet-actions { margin-top: 15px; display: flex; flex-direction: column; gap: 8px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 50px;
+    padding: 8px 12px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 18px;
+    border: 3px solid var(--trim);
+    border-radius: 16px;
+    box-shadow: 0 4px 0 var(--trim);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.25;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--trim); }
+  .btn-primary { background: var(--awning); color: #FFF8EE; }
+  .btn-primary:hover { background: var(--awning-dark); }
+  .btn-primary.is-busy { opacity: 0.75; pointer-events: none; }
+  .btn-secondary {
+    background: var(--cabinet-hi);
+    color: var(--text);
+    font-size: 14px;
+    min-height: 44px;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--trim);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* ── 하단 CTA ── */
+  .cta {
+    margin-top: 20px;
+    background: var(--cabinet);
+    border: 4px solid var(--trim);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 16px;
+  }
+  .cta-eyebrow { font-size: 12px; font-weight: 800; color: var(--alert); letter-spacing: 0.02em; }
+  .cta h2 {
+    margin: 4px 0 12px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .cta-grid { display: grid; gap: 10px; }
+  @media (min-width: 720px) { .cta-grid { grid-template-columns: 1fr 1fr; } }
+  .cta-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 3px solid var(--trim);
+    border-radius: 18px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 4px 0 rgba(58, 37, 29, 0.24);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .cta-card:hover { transform: translateY(-2px); }
+  .cta-card:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(58, 37, 29, 0.24); }
+  .cta-insta { background: linear-gradient(135deg, var(--cta-insta-a), var(--cta-insta-b)); }
+  .cta-littly { background: linear-gradient(135deg, var(--cta-littly-a), var(--cta-littly-b)); }
+  .cta-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--cabinet-hi);
+    border: 2.5px solid var(--trim);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--text);
+  }
+  .cta-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cta-tx b { font-family: var(--font-display); font-weight: 400; font-size: 16.5px; line-height: 1.25; }
+  .cta-tx small { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .cta-arrow { margin-left: auto; font-size: 18px; font-weight: 800; opacity: 0.7; flex-shrink: 0; }
+
+  /* ── 푸터 ── */
+  .foot {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .foot p { margin: 0 0 4px; }
+  .foot .foot-small { font-size: 11px; opacity: 0.9; }
+
+  /* ── 토스트 ── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px);
+    background: var(--trim);
+    color: #FFF6E8;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    max-width: min(92vw, 480px);
+    text-align: center;
+    z-index: 60;
+    line-height: 1.4;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── 크게 보기 라이트박스 ── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 15, 11, 0.88);
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lightbox figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-height: 100%;
+  }
+  .lightbox img {
+    max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px);
+    max-width: 100%;
+    width: auto;
+    border-radius: 20px;
+    border: 4px solid #FFF6E8;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    background: #FFF9EF;
+  }
+  .lightbox figcaption { color: #FFF3E2; font-size: 12.5px; text-align: center; line-height: 1.5; max-width: 420px; }
+  .lb-close {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2.5px solid #FFF3E2;
+    background: rgba(0, 0, 0, 0.35);
+    color: #FFF3E2;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .noscript-msg {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    background: var(--cabinet);
+    border: 3px solid var(--trim);
+    border-radius: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <noscript><p class="noscript-msg">🐹 오행 배터리를 계산하려면 브라우저에서 자바스크립트를 켜 주세요!</p></noscript>
+
+  <header class="topbar">
+    <span class="topbar-chip">🐹 무료 · 설치 없음 · 3초 완성</span>
+    <button type="button" class="theme-btn" id="theme-btn" aria-label="화면 테마 바꾸기">🌗 자동</button>
+  </header>
+
+  <main class="layout">
+
+    <!-- 왼쪽: 자판기 -->
+    <div class="machine-col">
+      <section class="machine" aria-label="꽃분이 십간 오행 배터리 부적 자판기">
+        <header class="marquee">
+          <div class="bulbs" aria-hidden="true">
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          </div>
+          <div class="marquee-inner">
+            <img class="avatar" src="assets/avatar.jpg" alt="꽃분이" width="58" height="58">
+            <div>
+              <h1>꽃분이의 십간 오행 배터리<br>&amp; 맞춤 부적 자판기</h1>
+              <p>생년월일 넣고 십간 오행 배터리 + 폰배경 뽑기</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="window">
+          <div class="window-head">
+            <span class="window-title">오늘의 십간 부적 10종</span>
+            <span class="window-hint">부족한 기운에 불이 켜져요 ✨</span>
+          </div>
+          <div class="shelf">
+            <div class="mini-card" data-stem="0" id="mini-0" title="갑목(甲木) · 큰 숲속">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/01_gap_big_forest.jpg" data-full="assets/01_gap_big_forest.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="갑목(甲木) 큰 숲속 꽃분이 배경화면" decoding="async">
+              <div class="mini-tag">갑목</div>
+            </div>
+            <div class="mini-card" data-stem="1" id="mini-1" title="을목(乙木) · 창가 화분">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/02_eul_flower_pot.jpg" data-full="assets/02_eul_flower_pot.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="을목(乙木) 창가 화분 꽃분이 배경화면" decoding="async">
+              <div class="mini-tag">을목</div>
+            </div>
+            <div class="mini-card" data-stem="2" id="mini-2" title="병화(丙火) · 노을 태양">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/03_byeong_sunset_sun.jpg" data-full="assets/03_byeong_sunset_sun.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="병화(丙火) 노을 태양 꽃분이 배경화면" decoding="async">
+              <div class="mini-tag">병화</div>
+            </div>
+            <div class="mini-card" data-stem="3" id="mini-3" title="정화(丁火) · 촛불 창가">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/04_jeong_candle_lantern.jpg" data-full="assets/04_jeong_candle_lantern.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="정화(丁火) 촛불 창가 꽃분이 배경화면" decoding="async">
+              <div class="mini-tag">정화</div>
+            </div>
+            <div class="mini-card" data-stem="4" id="mini-4" title="무토(戊土) · 큰 산 들판">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/05_mu_grand_mountain.jpg" data-full="assets/05_mu_grand_mountain.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="무토(戊土) 큰 산 들판 꽃분이 배경화면" decoding="async">
+              <div class="mini-tag">무토</div>
+            </div>
+            <div class="mini-card" data-stem="5" id="mini-5" title="기토(己土) · 텃밭">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/06_gi_garden_soil.jpg" data-full="assets/06_gi_garden_soil.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="기토(己土) 텃밭 꽃분이 배경화면" decoding="async" loading="lazy">
+              <div class="mini-tag">기토</div>
+            </div>
+            <div class="mini-card" data-stem="6" id="mini-6" title="경금(庚金) · 보름달 열쇠">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/07_gyeong_moon_key.jpg" data-full="assets/07_gyeong_moon_key.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="경금(庚金) 보름달 열쇠 꽃분이 배경화면" decoding="async" loading="lazy">
+              <div class="mini-tag">경금</div>
+            </div>
+            <div class="mini-card" data-stem="7" id="mini-7" title="신금(辛金) · 별빛 보석">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/08_sin_gem_stars.jpg" data-full="assets/08_sin_gem_stars.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="신금(辛金) 별빛 보석 꽃분이 배경화면" decoding="async" loading="lazy">
+              <div class="mini-tag">신금</div>
+            </div>
+            <div class="mini-card" data-stem="8" id="mini-8" title="임수(壬水) · 스쿠버 바다">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/09_im_scuba_ocean.jpg" data-full="assets/09_im_scuba_ocean.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="임수(壬水) 스쿠버 바다 꽃분이 배경화면" decoding="async" loading="lazy">
+              <div class="mini-tag">임수</div>
+            </div>
+            <div class="mini-card" data-stem="9" id="mini-9" title="계수(癸水) · 보슬비 연못">
+              <span class="mini-badge">충전!</span>
+              <img src="assets/preview/10_gye_rain_dew.jpg" data-full="assets/10_gye_rain_dew.png"
+                   onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                   alt="계수(癸水) 보슬비 연못 꽃분이 배경화면" decoding="async" loading="lazy">
+              <div class="mini-tag">계수</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="field-row">
+            <label class="field" for="birth-date">
+              생년월일 (양력)
+              <input type="date" id="birth-date" min="1900-01-01" max="2026-12-31">
+            </label>
+            <label class="field" for="birth-hour">
+              태어난 시간
+              <select id="birth-hour">
+                <option value="none">모름 · 시간 몰라요</option>
+                <option value="0">자시 (23~01시)</option>
+                <option value="2">축시 (01~03시)</option>
+                <option value="4">인시 (03~05시)</option>
+                <option value="6">묘시 (05~07시)</option>
+                <option value="8">진시 (07~09시)</option>
+                <option value="10">사시 (09~11시)</option>
+                <option value="12">오시 (11~13시)</option>
+                <option value="14">미시 (13~15시)</option>
+                <option value="16">신시 (15~17시)</option>
+                <option value="18">유시 (17~19시)</option>
+                <option value="20">술시 (19~21시)</option>
+                <option value="22">해시 (21~23시)</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" class="push-btn" id="draw-btn">내 오행 배터리 뽑기</button>
+          <p class="panel-note">양력 기준 · 절입은 하루 단위 근사예요. 입력한 생년월일은 이 브라우저 안에서만 계산되고 어디에도 전송되지 않아요.</p>
+        </div>
+
+        <div class="chute">
+          <span class="chute-label">배출구</span>
+          <span id="chute-status">생년월일 넣고 버튼을 눌러 봐!</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 결과 -->
+    <section class="result-area" aria-live="polite">
+
+      <article class="card" id="battery-card">
+        <div class="saju-header">
+          <h2 class="saju-title" id="result-headline">내 오행 배터리</h2>
+          <span class="pillar-chip" id="day-pillar-chip">아직 안 뽑았어요</span>
+        </div>
+
+        <div class="pillars" id="pillars-grid">
+          <div class="pillar-box" id="pbox-year">
+            <div class="lbl">년주<br>태어난 해</div>
+            <div class="val" id="p-year">—</div>
+            <div class="han" id="h-year">—</div>
+          </div>
+          <div class="pillar-box" id="pbox-month">
+            <div class="lbl">월주<br>태어난 달</div>
+            <div class="val" id="p-month">—</div>
+            <div class="han" id="h-month">—</div>
+          </div>
+          <div class="pillar-box is-day" id="pbox-day">
+            <div class="lbl">일주<br>태어난 날</div>
+            <div class="val" id="p-day">—</div>
+            <div class="han" id="h-day">—</div>
+          </div>
+          <div class="pillar-box" id="pbox-hour">
+            <div class="lbl">시주<br>태어난 시간</div>
+            <div class="val" id="p-hour">—</div>
+            <div class="han" id="h-hour">—</div>
+          </div>
+        </div>
+
+        <p class="ilgan-line" id="ilgan-line">생년월일을 넣고 뽑으면, 내 일간 한 줄과 어울리는 기운을 알려 줄게!</p>
+
+        <div class="batteries" id="batteries" role="list" aria-label="오행 배터리"></div>
+
+        <div class="balance" id="balance" aria-label="음양 밸런스">
+          <div class="balance-head">
+            <span class="bal-label bal-yin" id="bal-yin-label">🌙 음(작은 기운) <b id="bal-yin-n">0</b><span class="bal-flag">부족</span></span>
+            <span class="bal-label bal-yang" id="bal-yang-label"><span class="bal-flag">부족</span><b id="bal-yang-n">0</b> 양(큰 기운) ☀️</span>
+          </div>
+          <div class="balance-bar" aria-hidden="true">
+            <div class="bal-fill-yin" id="bal-fill-yin"></div>
+            <div class="bal-fill-yang" id="bal-fill-yang"></div>
+          </div>
+          <p class="balance-note" id="balance-note">뽑으면 음(작은 기운)과 양(큰 기운)의 밸런스를 알려 줄게!</p>
+        </div>
+
+        <div class="diagnosis" id="diagnosis">
+          <strong class="diag-title" id="diag-title">아직 오행 배터리를 뽑지 않았어요</strong>
+          <p class="diag-lead" id="diag-lead">생년월일을 넣고 <b>내 오행 배터리 뽑기</b>를 누르면, 목·화·토·금·수 다섯 배터리와 음·양 밸런스, 오늘의 충전 처방전(십간 10종)이 짠! 하고 나와요.</p>
+          <p class="diag-body" id="diag-body"></p>
+          <div class="why" id="why" hidden>
+            <b class="why-title" id="why-title"></b>
+            <p class="why-calc" id="why-calc"></p>
+            <p class="why-lead" id="why-lead"></p>
+            <p class="why-text" id="why-text"></p>
+          </div>
+          <div class="mission" id="mission" hidden></div>
+          <div class="cheer">
+            <img class="cheer-avatar" src="assets/avatar.jpg" alt="꽃분이" width="44" height="44">
+            <p class="cheer-bubble">
+              <span class="cheer-name">꽃분이 한마디</span>
+              <span id="cheer-text">준비됐어? 꽃분이가 기다리고 있을게 🐹</span>
+            </p>
+          </div>
+        </div>
+
+        <p class="note" id="calc-note">간이 양력 만세력으로 이 브라우저 안에서 바로 계산돼요 · 서버비 0원 · 입력한 생년월일은 어디에도 전송되지 않아요.</p>
+      </article>
+
+      <article class="card amulet-card is-idle" id="amulet-card">
+        <div class="amulet-placeholder" id="amulet-placeholder">
+          <img src="assets/avatar.jpg" alt="꽃분이" width="64" height="64">
+          <div>
+            <h3>맞춤 부적은 여기서 쏙!</h3>
+            <p>생년월일을 넣고 뽑으면 내게 부족한 오행과 음·양에 꼭 맞는 <b>십간 10종 꽃분이 폰배경(1080×2340)</b>이 여기서 나와요.</p>
+          </div>
+        </div>
+
+        <div class="amulet-wrap" id="amulet-content" hidden>
+          <button type="button" class="preview-btn" id="preview-btn" aria-label="추천 부적 크게 보기">
+            <img id="amulet-img" src="assets/preview/01_gap_big_forest.jpg" data-full="assets/01_gap_big_forest.png"
+                 onerror="this.onerror=null;this.src=this.getAttribute('data-full')"
+                 alt="추천 꽃분이 배경화면 미리보기" decoding="async">
+            <span class="preview-size">1080×2340</span>
+            <span class="preview-zoom">🔍 크게 보기</span>
+          </button>
+          <div class="amulet-info">
+            <span class="amulet-chip" id="amulet-chip">갑목 · 큰 기운 충전</span>
+            <h3 id="amulet-title">갑목(甲木) 충전 · 큰 숲속 꽃분이</h3>
+            <p id="amulet-desc"></p>
+          </div>
+        </div>
+
+        <div class="amulet-actions" id="amulet-actions" hidden>
+          <a class="btn btn-primary" id="save-btn" href="assets/01_gap_big_forest.png" download="꽃분이_십간_갑목_큰나무_배경화면.png">📥 배경화면 저장하기</a>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="share-btn">🔗 결과 링크 공유</button>
+            <button type="button" class="btn btn-secondary" id="copy-btn">📋 문구 복사</button>
+          </div>
+          <p class="note">원본 <b>1080×2340 PNG</b> 그대로 저장돼요. 아이폰은 공유 시트에서 <b>'이미지 저장'</b>을, 또는 사진을 길게 눌러 저장해도 돼요.<br>인스타·카톡 앱 안에서는 저장이 막힐 수 있으니 <b>오른쪽 위 메뉴 → '브라우저로 열기'</b>로 열어 줘!</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- 하단 CTA 배너 -->
+  <section class="cta" aria-label="꽃분이 더 만나기">
+    <div class="cta-eyebrow">🐹 꽃분이 더 만나기</div>
+    <h2>오늘의 기운 받았으면, 다음은 여기서!</h2>
+    <div class="cta-grid">
+      <a class="cta-card cta-insta" href="https://www.instagram.com/my_name_kkotbun/" target="_blank" rel="noopener noreferrer">
+        <span class="cta-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.4"/>
+            <circle cx="12" cy="12" r="4.3"/>
+            <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="cta-tx">
+          <b>꽃분이 인스타 보러 가기</b>
+          <small>@my_name_kkotbun · 매일 타로 운세 &amp; 일상</small>
+        </span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="cta-card cta-littly" href="https://litt.ly/my_name_kkotbun" target="_blank" rel="noopener noreferrer">
+        <span class="cta-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="3" y="8.2" width="18" height="4.2" rx="1.4"/>
+            <path d="M4.9 12.4h14.2V20a1.6 1.6 0 0 1-1.6 1.6H6.5A1.6 1.6 0 0 1 4.9 20v-7.6Z"/>
+            <path d="M12 8.4v13.2"/>
+            <path d="M12 8.2c-1.8-4.2-6.2-4-6.2-1.5 0 1.4 1.7 1.8 6.2 1.5Zm0 0c1.8-4.2 6.2-4 6.2-1.5 0 1.4-1.7 1.8-6.2 1.5Z"/>
+          </svg>
+        </span>
+        <span class="cta-tx">
+          <b>무료 달력 · 부적 더 받기</b>
+          <small>리틀리 · 2027 달력 &amp; 부적 무료 다운로드</small>
+        </span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>꽃분이의 십간 오행 배터리 &amp; 맞춤 부적 자판기 · 서버비 0원 · 광고 0원</p>
+    <p class="foot-small">생년월일은 이 브라우저 안에서만 계산되고 어디에도 전송되지 않아요. (뽑으면 이 기기에만 살짝 기억해 둘게요.)</p>
+    <p class="foot-small">재미로 즐기는 오행 처방전이에요 · 오늘도 무사히, 다정하게 🐹</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lb-close" id="lb-close" aria-label="크게 보기 닫기">✕</button>
+  <figure>
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     1. 기본 데이터 (천간·지지·오행)
+     ===================================================================== */
+  var STEMS   = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+  var STEMS_H = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var STEM_EL = ['wood', 'wood', 'fire', 'fire', 'earth', 'earth', 'metal', 'metal', 'water', 'water'];
+  /* 짝수 천간(갑·병·무·경·임) = 양(큰 기운), 홀수 천간(을·정·기·신·계) = 음(작은 기운) */
+  var STEM_YANG = [true, false, true, false, true, false, true, false, true, false];
+
+  var BRANCHES   = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+  var BRANCHES_H = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var BRANCH_EL  = ['water', 'earth', 'wood', 'wood', 'earth', 'fire', 'fire', 'earth', 'metal', 'metal', 'earth', 'water'];
+  /* 자·인·진·오·신·술 = 양, 축·묘·사·미·유·해 = 음 */
+  var BRANCH_YANG = [true, false, true, false, true, false, true, false, true, false, true, false];
+
+  var ELEMENT_ORDER = ['wood', 'fire', 'earth', 'metal', 'water'];
+
+  var ELEMENT = {
+    wood:  { kor: '목', han: '木', label: '목(木)' },
+    fire:  { kor: '화', han: '火', label: '화(火)' },
+    earth: { kor: '토', han: '土', label: '토(土)' },
+    metal: { kor: '금', han: '金', label: '금(金)' },
+    water: { kor: '수', han: '水', label: '수(水)' }
+  };
+
+  /* 십간 10종 처방전 — 순서 고정:
+     0 갑목 · 1 을목 · 2 병화 · 3 정화 · 4 무토 · 5 기토 · 6 경금 · 7 신금 · 8 임수 · 9 계수
+     (따뜻하고 다정하게, 미신·무서운 표현 0%) */
+  var STEM_DATA = [
+    {
+      kor: '갑목', han: '甲木', nick: '큰 나무', el: 'wood', yang: true,
+      title: '🌳 갑목(甲木) 기운을 채워 볼까요',
+      body: '크게 뻗어 나가고 싶은 마음은 있는데, 어디서부터 줄기를 뻗어야 할지 잠깐 멈칫한 날이에요. 갑목은 하늘을 향해 곧게 자라는 큰 나무의 기운이에요. 오늘은 멀리 있는 목표 말고, 내가 서 있는 이 자리에서 딛고 있는 뿌리부터 다져 보세요. 천천히, 하지만 꾸준히요. 큰 나무도 하루아침에 자라지 않았으니까요.',
+      mission: '올해 꼭 해 보고 싶은 일 하나를 종이에 적어 보기',
+      cheer: '뿌리만 단단하면 언젠가 하늘에 닿아! 내가 옆에서 같이 자랄게 🌳',
+      amuletTitle: '갑목(甲木) 충전 · 큰 숲속 꽃분이',
+      amuletDesc: '햇살이 스며드는 깊은 초록 숲, 커다란 나무줄기에 손을 얹고 위를 올려다보는 꽃분이가 있어요. 길게 뻗어 나갈 용기를 담아 줄 배경화면이에요.',
+      why: '목(木)은 씩씩하게 자라나는 기운이에요. 그중 갑목(큰 나무)은 하늘을 향해 곧게 뻗는 큰 나무라서, 작은 새싹처럼 움츠리기보다 크게 방향을 잡고 당당하게 뻗어 나가는 힘을 줘요. 멈춰 있던 일에 큰 줄기를 그어 줄 큰 기운이에요.',
+      img: 'assets/01_gap_big_forest.png',
+      preview: 'assets/preview/01_gap_big_forest.jpg',
+      filename: '꽃분이_십간_갑목_큰나무_배경화면.png'
+    },
+    {
+      kor: '을목', han: '乙木', nick: '들꽃', el: 'wood', yang: false,
+      title: '🌿 을목(乙木) 기운을 채워 볼까요',
+      body: '작은 것에도 마음이 쓰이고, 남들 눈치에 살짝 지쳤을 수 있어요. 을목은 담장을 타고 유연하게 피어나는 들꽃과 덩굴의 기운이에요. 부드러운 건 약한 게 아니라, 어디서든 잘 자라는 힘이에요. 오늘은 내 작은 화분 하나에 물을 주듯, 나를 조금만 다정하게 돌봐 주세요.',
+      mission: '창가에 작은 화분 하나 두고 물 주기 (또는 좋아하는 초록 사진 보기)',
+      cheer: '힘으로 밀지 않아도 꽃은 피어. 부드러운 게 네 무기야 🌿',
+      amuletTitle: '을목(乙木) 충전 · 창가 화분 꽃분이',
+      amuletDesc: '햇살 가득한 창가에서 작은 화분들에 물을 주는 꽃분이. 포근한 햇빛이 스며드는 배경화면이에요.',
+      why: '목(木)은 씩씩하게 자라나는 기운이에요. 그중 을목(들꽃)은 담장을 타고 부드럽게 피어나는 들꽃과 덩굴이라서, 세게 밀어붙이기보다 유연하게 휘어지며 스며드는 힘을 줘요. 작은 화분에 물을 주듯 나와 주변을 잔잔히 돌보게 해 주는 작은 기운이에요.',
+      img: 'assets/02_eul_flower_pot.png',
+      preview: 'assets/preview/02_eul_flower_pot.jpg',
+      filename: '꽃분이_십간_을목_들꽃화분_배경화면.png'
+    },
+    {
+      kor: '병화', han: '丙火', nick: '태양', el: 'fire', yang: true,
+      title: '☀️ 병화(丙火) 기운을 채워 볼까요',
+      body: '표현하고 싶은 마음은 굴뚝같은데, 누군가를 의식하다 보니 한 발 물러서고 있지 않나요? 병화는 세상을 환하게 비추는 태양의 기운이에요. 가만히 있어도 따뜻함이 퍼져 나가는 사람이에요. 오늘은 내가 하고 싶은 말 한마디, 기분 좋은 웃음 한 번을 먼저 꺼내 보세요.',
+      mission: '오늘 기분이 좋아지는 노래 한 곡 크게 틀기',
+      cheer: '네가 웃으면 주변까지 환해져! 햇님처럼 활짝 웃어 봐 ☀️',
+      amuletTitle: '병화(丙火) 충전 · 노을 태양 꽃분이',
+      amuletDesc: '화면 가득 번지는 노을빛 하늘과 커다란 태양, 작은 모닥불 곁에서 두 팔을 활짝 벌린 꽃분이. 마음에 환한 온기를 채워 줄 배경화면이에요.',
+      why: '화(火)는 마음에 온기와 의욕을 넣어 주는 기운이에요. 그중 병화(태양)는 온 세상을 환하게 비추는 커다란 태양이라서, 안으로만 움츠러들지 않고 밝게 표현하고 넓게 퍼지게 하는 힘을 줘요. 내 마음에 큰 불을 켜서 주변까지 환해지게 만드는 큰 기운이에요.',
+      img: 'assets/03_byeong_sunset_sun.png',
+      preview: 'assets/preview/03_byeong_sunset_sun.jpg',
+      filename: '꽃분이_십간_병화_태양노을_배경화면.png'
+    },
+    {
+      kor: '정화', han: '丁火', nick: '작은 촛불', el: 'fire', yang: false,
+      title: '🕯️ 정화(丁火) 기운을 채워 볼까요',
+      body: '겉으로는 잔잔한데, 속마음은 꽤 섬세하게 흔들리고 있는 거 알아요. 정화는 어두운 밤을 조용히 밝히는 촛불 한 자루의 기운이에요. 작고 가늘어 보여도 가까이 있는 사람을 가장 따뜻하게 비춰 주지요. 오늘은 나를 위해 조용한 시간 10분만 떼어 두고, 좋아하는 것 하나를 천천히 즐겨 보세요.',
+      mission: '따뜻한 차 한 잔 끓이고, 조용히 향이나 불빛을 바라보며 쉬기',
+      cheer: '작은 불빛도 어둠을 이겨. 네 안의 온기는 은근히 오래가 🕯️',
+      amuletTitle: '정화(丁火) 충전 · 촛불 창가 꽃분이',
+      amuletDesc: '별이 내려앉은 밤 창가, 작은 촛불과 반짝이는 유리병 곁에 앉은 꽃분이. 포근한 불빛이 마음을 다독여 주는 배경화면이에요.',
+      why: '화(火)는 마음에 온기와 의욕을 넣어 주는 기운이에요. 그중 정화(작은 촛불)는 밤 창가를 조용히 밝히는 작은 촛불·랜턴이라서, 확 타오르는 태양보다 가까운 사람 곁을 섬세하게 데워 주는 힘을 줘요. 지금 필요한 건 크게 타오르는 열기보다, 나를 조용히 다독여 줄 작은 불빛이에요.',
+      img: 'assets/04_jeong_candle_lantern.png',
+      preview: 'assets/preview/04_jeong_candle_lantern.jpg',
+      filename: '꽃분이_십간_정화_촛불랜턴_배경화면.png'
+    },
+    {
+      kor: '무토', han: '戊土', nick: '큰 산', el: 'earth', yang: true,
+      title: '⛰️ 무토(戊土) 기운을 채워 볼까요',
+      body: '괜히 마음이 허전하고, 어디에도 기대고 싶지 않은 날이에요. 무토는 묵묵히 자리를 지키는 큰 산의 기운이에요. 흔들리지 않고 그 자리에 있는 것만으로도 대단한 일이에요. 오늘은 등줄기를 곧게 펴고, 바람 한 모금 마시며 "나는 내 자리를 잘 지키고 있어"라고 스스로에게 말해 주세요.',
+      mission: '5분만 창밖이나 하늘을 바라보며 숨 한 번 깊게 쉬기',
+      cheer: '산은 서두르지 않아도 늘 그 자리에 있잖아. 너도 그래도 돼 ⛰️',
+      amuletTitle: '무토(戊土) 충전 · 큰 산 들판 꽃분이',
+      amuletDesc: '끝없이 펼쳐진 황금빛 들판과 듬직한 산등성이 아래, 여유롭게 앉아 있는 꽃분이. 마음의 중심을 꾹 눌러 줄 배경화면이에요.',
+      why: '토(土)는 나를 든든하게 받쳐 주는 중심의 기운이에요. 그중 무토(큰 산)는 묵묵히 자리를 지키는 큰 산이라서, 작은 흔들림에 마음이 휩쓸리지 않고 꿋꿋이 버티는 힘을 줘요. 흔들리는 하루 한가운데에 단단한 뼈대를 세워 주는 큰 기운이에요.',
+      img: 'assets/05_mu_grand_mountain.png',
+      preview: 'assets/preview/05_mu_grand_mountain.jpg',
+      filename: '꽃분이_십간_무토_큰산_배경화면.png'
+    },
+    {
+      kor: '기토', han: '己土', nick: '텃밭', el: 'earth', yang: false,
+      title: '🪴 기토(己土) 기운을 채워 볼까요',
+      body: '챙길 게 많아서 마음이 분주하고, 정작 나는 제일 뒤로 밀려 있지 않나요? 기토는 씨앗을 품고 가꾸는 부드러운 텃밭의 기운이에요. 남을 돌보느라 쏟아 버린 내 몫의 영양을 오늘 다시 채워 주세요. 내 방 한구석, 내 책상 한쪽만 정리해도 마음이 꽤 포근해질 거예요.',
+      mission: '내 자리 주변 작은 것 하나 정리하거나 화분 흙 한 번 챙겨 주기',
+      cheer: '너도 누군가한테 잘 자란 씨앗이야. 스스로도 물 한 번 줘 🪴',
+      amuletTitle: '기토(己土) 충전 · 텃밭 꽃분이',
+      amuletDesc: '토마토와 허브가 자라는 아담한 텃밭에서 작은 화분을 소중히 안고 있는 꽃분이. 차분한 흙냄새가 느껴지는 배경화면이에요.',
+      why: '토(土)는 나를 든든하게 받쳐 주는 중심의 기운이에요. 그중 기토(텃밭)는 씨앗을 품고 키우는 부드러운 텃밭이라서, 밖으로 마냥 버티기보다 안을 차분히 가꾸고 돌보는 힘을 줘요. 지친 마음에 영양을 한 숟갈 넣어 주는 포근한 작은 기운이에요.',
+      img: 'assets/06_gi_garden_soil.png',
+      preview: 'assets/preview/06_gi_garden_soil.jpg',
+      filename: '꽃분이_십간_기토_텃밭_배경화면.png'
+    },
+    {
+      kor: '경금', han: '庚金', nick: '보름달', el: 'metal', yang: true,
+      title: '🔑 경금(庚金) 기운을 채워 볼까요',
+      body: '하고 싶은 건 많은데, 결정을 미루고 있는 건 아닌가요? 경금은 어두운 밤을 밝히는 보름달과 단단한 열쇠의 기운이에요. 한번 결심하면 끝까지 해내는 단단함을 이미 갖고 있어요. 오늘은 망설여지던 일 하나를 정하고, 첫 동작만 해 보세요. 열쇠는 이미 당신 손안에 있으니까요.',
+      mission: '미뤄 둔 결정 하나를 오늘 안으로 정해 버리기',
+      cheer: '보름달처럼 환하게, 열쇠처럼 단단하게! 넌 이미 준비돼 있어 🔑',
+      amuletTitle: '경금(庚金) 충전 · 보름달 열쇠 꽃분이',
+      amuletDesc: '동그란 보름달이 뜬 밤하늘 아래, 반짝이는 커다란 열쇠를 두 앞발로 꼭 안고 서 있는 꽃분이. 망설임을 여는 용기를 줄 배경화면이에요.',
+      why: '금(金)은 뒤엉킨 것을 깔끔하게 가려내는 기운이에요. 그중 경금(보름달 열쇠)은 밤하늘을 밝히는 보름달과 단단한 열쇠라서, 망설이는 마음을 뚝 끊고 결정을 내려 문을 활짝 여는 힘을 줘요. 작은 고민에 붙잡히지 않고 크게 결단하는 큰 기운이에요.',
+      img: 'assets/07_gyeong_moon_key.png',
+      preview: 'assets/preview/07_gyeong_moon_key.jpg',
+      filename: '꽃분이_십간_경금_보름달열쇠_배경화면.png'
+    },
+    {
+      kor: '신금', han: '辛金', nick: '보석', el: 'metal', yang: false,
+      title: '✨ 신금(辛金) 기운을 채워 볼까요',
+      body: '센 척하느라 애썼고, 지금은 조금 예민해진 상태일 수 있어요. 신금은 보석처럼 반짝이는 섬세함의 기운이에요. 예민함은 나약함이 아니라, 작은 아름다움을 알아보는 재능이에요. 오늘은 내 마음에 드는 예쁜 것 하나를 곁에 두고, 그 반짝임을 온전히 즐겨 보세요.',
+      mission: '오늘 눈에 들어온 예쁜 것 하나 사진으로 남기기',
+      cheer: '너는 보석처럼 반짝여. 예민한 만큼 더 많이 빛나는 거야 ✨',
+      amuletTitle: '신금(辛金) 충전 · 별빛 보석 꽃분이',
+      amuletDesc: '보랏빛 별이 흐르는 하늘 아래, 반짝이는 별 하나를 조심스레 감싸 안은 꽃분이. 섬세한 마음을 반짝이게 해 줄 배경화면이에요.',
+      why: '금(金)은 뒤엉킨 것을 깔끔하게 가려내는 기운이에요. 그중 신금(보석)은 빛을 받아 반짝이는 보석이라서, 크게 부딪치기보다 섬세하게 감각을 깨우고 내 마음에 드는 것을 가려내는 힘을 줘요. 예민한 마음을 나쁜 게 아니라 반짝이는 재능으로 바꿔 주는 작은 기운이에요.',
+      img: 'assets/08_sin_gem_stars.png',
+      preview: 'assets/preview/08_sin_gem_stars.jpg',
+      filename: '꽃분이_십간_신금_보석별_배경화면.png'
+    },
+    {
+      kor: '임수', han: '壬水', nick: '큰 바다', el: 'water', yang: true,
+      title: '🌊 임수(壬水) 기운을 채워 볼까요',
+      body: '어디로 튈지 모르는 생각이 자꾸 밀려들고, 쉬어도 개운하지 않은 날이에요. 임수는 시원하게 트인 큰 바다의 기운이에요. 깊고 넓게 품는 힘이 있으니까, 오늘은 복잡한 생각을 물속으로 잠깐 가라앉힌다는 기분으로 물과 함께 쉬어 보세요. 샤워 한 번, 물 한 잔이면 충분해요.',
+      mission: '물 한 잔 천천히 마시고, 머릿속 생각은 일단 물 위로 띄워 두기',
+      cheer: '스쿠버처럼 퐁당! 생각은 잠깐 물속에 두고 쉬자 🌊',
+      amuletTitle: '임수(壬水) 충전 · 스쿠버 바다 꽃분이',
+      amuletDesc: '햇살이 내려앉은 에메랄드빛 바다에서 물안경을 쓰고 유영하는 꽃분이. 산호와 물고기 사이를 둥실 헤엄치는 배경화면이에요.',
+      why: '수(水)는 생각을 흘려보내고 쉬게 하는 기운이에요. 그중 임수(큰 바다)는 시원하게 트인 큰 바다라서, 작은 컵에 고인 물처럼 꽁해지기보다 막힌 생각을 넓고 깊게 풀어내는 힘을 줘요. 파도처럼 넉넉하게 흘려보내며 쉬게 하는 큰 기운이에요.',
+      img: 'assets/09_im_scuba_ocean.png',
+      preview: 'assets/preview/09_im_scuba_ocean.jpg',
+      filename: '꽃분이_십간_임수_스쿠버바다_배경화면.png'
+    },
+    {
+      kor: '계수', han: '癸水', nick: '보슬비', el: 'water', yang: false,
+      title: '🌧️ 계수(癸水) 기운을 채워 볼까요',
+      body: '마음이 꽁해지고, 말하고 싶은 것도 자꾸 삼키게 되지 않나요? 계수는 조용히 내려앉는 보슬비와 고인 연못의 기운이에요. 세게 쏟아지지 않아도, 천천히 스며들어 세상을 적셔 주지요. 오늘은 우산을 쓰고 잠깐 걷거나, 빗소리를 들으며 내 마음을 천천히 적셔 주세요.',
+      mission: '빗소리·물소리 좋아하는 소리 3분간 가만히 듣기 (또는 따뜻한 물로 손 씻기)',
+      cheer: '보슬비는 조용해도 다 적셔 주잖아. 네 마음도 천천히 스며들어 🌧️',
+      amuletTitle: '계수(癸水) 충전 · 보슬비 연못 꽃분이',
+      amuletDesc: '버들잎 흔들리는 연못가, 투명 우산을 쓰고 빗방울을 맞는 꽃분이. 잔잔하게 마음을 적셔 주는 배경화면이에요.',
+      why: '수(水)는 생각을 흘려보내고 쉬게 하는 기운이에요. 그중 계수(보슬비)는 조용히 내려앉는 보슬비와 잔잔한 연못이라서, 세차게 쏟아지는 소나기보다 하루 종일 스며들며 마음을 천천히 적시는 힘을 줘요. 꽁해진 마음을 부드럽게 풀어 주는 작은 기운이에요.',
+      img: 'assets/10_gye_rain_dew.png',
+      preview: 'assets/preview/10_gye_rain_dew.jpg',
+      filename: '꽃분이_십간_계수_보슬비연못_배경화면.png'
+    }
+  ];
+
+  /* 일간(천간 10개) 한 줄 캐릭터 소개 — 가볍게 재미로 */
+  var ILGAN_LINES = [
+    '곧게 뻗는 나무처럼, 한번 정하면 밀고 나가는 타입',
+    '유연하게 휘어지는 덩굴처럼, 눈치 빠르고 적응력 좋은 타입',
+    '태양처럼 밝고, 표현도 시원시원한 타입',
+    '촛불처럼 섬세하고, 가까운 사람에게 다정한 타입',
+    '큰 산처럼 든든해서, 사람들이 기대고 싶어 하는 타입',
+    '너른 들판처럼 포용력 있고, 속이 깊은 타입',
+    '강철처럼 추진력 있고, 한번 결심하면 끝까지 가는 타입',
+    '보석처럼 반짝이는 섬세함과 멋을 아는 타입',
+    '큰 바다처럼 스케일 크고, 생각이 넓은 타입',
+    '이슬비처럼 잔잔히 스며들어, 은근히 오래 남는 타입'
+  ];
+
+  /* 절입일 근사 (양력 1~12월, 하루 단위) — 소한·입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설 */
+  var TERM_DAY = [0, 6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+
+  /* =====================================================================
+     2. 만세력 계산 (2000-01-01 = 무오일 index 54 앵커)
+     ===================================================================== */
+  function calcDayIndex(y, m, d) {
+    var t0 = Date.UTC(2000, 0, 1);
+    var t1 = Date.UTC(y, m - 1, d);
+    var delta = Math.round((t1 - t0) / 86400000);
+    return ((54 + delta) % 60 + 60) % 60;
+  }
+
+  function calcSaju(dateStr, hourVal) {
+    var parts = dateStr.split('-');
+    var y = Number(parts[0]), m = Number(parts[1]), d = Number(parts[2]);
+
+    /* 년주 (입춘 ≈ 2/4 기준) */
+    var sajuYear = y;
+    if (m < 2 || (m === 2 && d < 4)) sajuYear = y - 1;
+    var ys = ((sajuYear - 4) % 10 + 10) % 10;
+    var yb = ((sajuYear - 4) % 12 + 12) % 12;
+
+    /* 월주 (절입 근사) */
+    var mOrder = m - 1;                     /* 2월=1(인월) … 1월=12(축월) */
+    if (d < TERM_DAY[m]) mOrder -= 1;
+    if (mOrder <= 0) mOrder += 12;
+    var mb = (mOrder + 1) % 12;             /* 1→인(2), 2→묘(3) … 12→축(1) */
+    var monthStartStem = ((ys % 5) * 2 + 2) % 10;
+    var ms = (monthStartStem + (mOrder - 1)) % 10;
+
+    /* 일주 */
+    var dIdx = calcDayIndex(y, m, d);
+    var ds = dIdx % 10;
+    var db = dIdx % 12;
+
+    /* 시주 (시각은 2시간 단위 지시) */
+    var hs = null, hb = null;
+    if (hourVal !== 'none' && hourVal !== null && hourVal !== '') {
+      var h = Number(hourVal);
+      hb = Math.floor(((h + 1) % 24) / 2);
+      var hourStartStem = (ds % 5) * 2;
+      hs = (hourStartStem + hb) % 10;
+    }
+
+    /* 오행 5개 + 음(작은 기운)·양(큰 기운) 세기 — 천간·지지 8글자(시간 모르면 6글자) */
+    var counts = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+    var yin = 0, yang = 0;
+    function addPillar(stemIdx, branchIdx) {
+      counts[STEM_EL[stemIdx]] += 1;
+      counts[BRANCH_EL[branchIdx]] += 1;
+      if (STEM_YANG[stemIdx]) yang += 1; else yin += 1;
+      if (BRANCH_YANG[branchIdx]) yang += 1; else yin += 1;
+    }
+    addPillar(ys, yb);
+    addPillar(ms, mb);
+    addPillar(ds, db);
+    if (hs !== null) addPillar(hs, hb);
+
+    var total = yin + yang;
+
+    var minC = Infinity, maxC = -Infinity;
+    ELEMENT_ORDER.forEach(function (k) {
+      if (counts[k] < minC) minC = counts[k];
+      if (counts[k] > maxC) maxC = counts[k];
+    });
+    var minKeys = ELEMENT_ORDER.filter(function (k) { return counts[k] === minC; });
+    var maxKeys = ELEMENT_ORDER.filter(function (k) { return counts[k] === maxC; });
+
+    /* 십간 추천:
+       - 부족한 오행(minKeys[0])을 고르고
+       - 양(큰 기운)이 부족하거나 같으면 → 그 오행의 양 천간(갑·병·무·경·임)
+         음(작은 기운)이 부족하면       → 그 오행의 음 천간(을·정·기·신·계) */
+    var primaryKey = minKeys[0];
+    var chooseYang = yang <= yin;
+    var stemBase = ELEMENT_ORDER.indexOf(primaryKey) * 2;  /* 목→0(갑), 화→2(병), 토→4(무), 금→6(경), 수→8(임) */
+    var stem = stemBase + (chooseYang ? 0 : 1);
+
+    return {
+      year:  { stem: ys, branch: yb, k: STEMS[ys] + BRANCHES[yb], h: STEMS_H[ys] + BRANCHES_H[yb] },
+      month: { stem: ms, branch: mb, k: STEMS[ms] + BRANCHES[mb], h: STEMS_H[ms] + BRANCHES_H[mb] },
+      day:   { stem: ds, branch: db, k: STEMS[ds] + BRANCHES[db], h: STEMS_H[ds] + BRANCHES_H[db] },
+      hour:  hs !== null ? { stem: hs, branch: hb, k: STEMS[hs] + BRANCHES[hb], h: STEMS_H[hs] + BRANCHES_H[hb] } : null,
+      counts: counts,
+      total: total,
+      yin: yin,
+      yang: yang,
+      chooseYang: chooseYang,
+      minKeys: minKeys,
+      maxKeys: maxKeys,
+      primaryKey: primaryKey,
+      stem: stem,
+      topKey: maxKeys[0]
+    };
+  }
+
+  function pctOf(res, k) {
+    return Math.round(res.counts[k] / res.total * 100);
+  }
+
+  /* =====================================================================
+     3. DOM & 상태
+     ===================================================================== */
+  var $ = function (id) { return document.getElementById(id); };
+
+  var elDate = $('birth-date');
+  var elHour = $('birth-hour');
+  var elBtn = $('draw-btn');
+  var elChute = $('chute-status');
+  var elBats = $('batteries');
+  var elBalance = $('balance');
+  var elBalYinN = $('bal-yin-n');
+  var elBalYangN = $('bal-yang-n');
+  var elBalYinLabel = $('bal-yin-label');
+  var elBalYangLabel = $('bal-yang-label');
+  var elBalFillYin = $('bal-fill-yin');
+  var elBalFillYang = $('bal-fill-yang');
+  var elBalanceNote = $('balance-note');
+  var elChip = $('day-pillar-chip');
+  var elIlgan = $('ilgan-line');
+  var elDiagTitle = $('diag-title');
+  var elDiagLead = $('diag-lead');
+  var elDiagBody = $('diag-body');
+  var elWhy = $('why');
+  var elWhyTitle = $('why-title');
+  var elWhyCalc = $('why-calc');
+  var elWhyLead = $('why-lead');
+  var elWhyText = $('why-text');
+  var elMission = $('mission');
+  var elCheerText = $('cheer-text');
+  var elCalcNote = $('calc-note');
+  var elBatCard = $('battery-card');
+  var elAmuCard = $('amulet-card');
+  var elAmuPlaceholder = $('amulet-placeholder');
+  var elAmuContent = $('amulet-content');
+  var elAmuActions = $('amulet-actions');
+  var elAmuImg = $('amulet-img');
+  var elAmuChip = $('amulet-chip');
+  var elAmuTitle = $('amulet-title');
+  var elAmuDesc = $('amulet-desc');
+  var elSave = $('save-btn');
+  var elShareBtn = $('share-btn');
+  var elCopyBtn = $('copy-btn');
+  var elPreviewBtn = $('preview-btn');
+  var elThemeBtn = $('theme-btn');
+  var elToast = $('toast');
+  var elLightbox = $('lightbox');
+  var elLbImg = $('lb-img');
+  var elLbCap = $('lb-cap');
+  var elLbClose = $('lb-close');
+
+  var LS_DATE = 'kkotbun_vending_date';
+  var LS_HOUR = 'kkotbun_vending_hour';
+  var LS_THEME = 'kkotbun_vending_theme';
+
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var state = {
+    res: null,
+    date: '',
+    hour: 'none',
+    imgUrl: '',
+    fileName: ''
+  };
+
+  /* =====================================================================
+     4. 유틸
+     ===================================================================== */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function todayStr() {
+    var n = new Date();
+    return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+  }
+
+  function isValidDateStr(s) {
+    if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var t = Date.parse(s + 'T00:00:00');
+    if (isNaN(t)) return false;
+    var y = Number(s.slice(0, 4));
+    if (y < 1900 || y > 2100) return false;
+    var dt = new Date(t);
+    return dt.getFullYear() === Number(s.slice(0, 4)) &&
+           dt.getMonth() + 1 === Number(s.slice(5, 7)) &&
+           dt.getDate() === Number(s.slice(8, 10));
+  }
+
+  function isValidHour(v) {
+    return v === 'none' || /^(0|2|4|6|8|10|12|14|16|18|20|22)$/.test(v || '');
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    if (!elToast) return;
+    elToast.textContent = msg;
+    elToast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2800);
+  }
+
+  function joinLabels(keys) {
+    return keys.map(function (k) { return ELEMENT[k].label; }).join('·');
+  }
+
+  function animateNumber(el, to, dur) {
+    if (REDUCED || dur <= 0) { el.textContent = String(to); return; }
+    var start = (window.performance && performance.now) ? performance.now() : Date.now();
+    function step(now) {
+      var t = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(to * eased));
+      if (t < 1) {
+        (window.requestAnimationFrame || function (fn) { setTimeout(function () { fn(Date.now()); }, 16); })(step);
+      } else {
+        el.textContent = String(to);
+      }
+    }
+    (window.requestAnimationFrame || function (fn) { setTimeout(function () { fn(Date.now()); }, 16); })(step);
+  }
+
+  function buildShareUrl(dateStr, hourVal) {
+    var base;
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      base = location.origin + location.pathname;
+    } else {
+      base = location.href.split('?')[0].split('#')[0];
+    }
+    return base + '?d=' + encodeURIComponent(dateStr) + '&h=' + encodeURIComponent(hourVal);
+  }
+
+  function shareTextOf(res) {
+    var d = STEM_DATA[res.stem];
+    return '나 지금 ' + d.kor + '(' + d.nick + ') 충전이 필요하대! 꽃분이 자판기 해 보기';
+  }
+
+  /* =====================================================================
+     5. 렌더링
+     ===================================================================== */
+  function buildBatteryRows() {
+    elBats.innerHTML = '';
+    ELEMENT_ORDER.forEach(function (k) {
+      var row = document.createElement('div');
+      row.className = 'bat-row';
+      row.id = 'bat-' + k;
+      row.setAttribute('role', 'listitem');
+      row.innerHTML =
+        '<div class="bat-name"><span class="bat-dot" style="--c:var(--' + k + ')"></span>' + ELEMENT[k].label + '<span class="bat-flag">부족</span></div>' +
+        '<div class="bat-shell"><div class="bat-fill" style="background:var(--' + k + ')"></div></div>' +
+        '<div class="bat-val"><span class="num">0</span>%</div>';
+      elBats.appendChild(row);
+    });
+  }
+
+  function setPillar(key, pillar) {
+    var box = $('pbox-' + key);
+    var valEl = $('p-' + key);
+    var hanEl = $('h-' + key);
+    if (!pillar) {
+      box.classList.add('is-empty');
+      valEl.textContent = '—';
+      hanEl.textContent = '시간 미입력';
+      return;
+    }
+    box.classList.remove('is-empty');
+    var sEl = STEM_EL[pillar.stem];
+    var bEl = BRANCH_EL[pillar.branch];
+    valEl.innerHTML =
+      '<span class="p-stem" style="color:var(--' + sEl + ')">' + STEMS[pillar.stem] + '</span>' +
+      '<span class="p-branch" style="color:var(--' + bEl + ')">' + BRANCHES[pillar.branch] + '</span>';
+    hanEl.textContent = pillar.h;
+  }
+
+  function renderBatteries(res, animate) {
+    ELEMENT_ORDER.forEach(function (k) {
+      var row = $('bat-' + k);
+      if (!row) return;
+      var pct = pctOf(res, k);
+      var fill = row.querySelector('.bat-fill');
+      var num = row.querySelector('.num');
+      row.classList.toggle('is-min', res.minKeys.indexOf(k) !== -1);
+      row.classList.toggle('is-max', res.maxKeys.indexOf(k) !== -1);
+      row.setAttribute('aria-label', ELEMENT[k].label + ' 배터리 ' + pct + '%');
+
+      fill.style.width = '0%';
+      if (animate && !REDUCED) {
+        void fill.offsetWidth;
+        window.requestAnimationFrame(function () { fill.style.width = pct + '%'; });
+        animateNumber(num, pct, 750);
+      } else {
+        fill.style.width = pct + '%';
+        num.textContent = String(pct);
+      }
+    });
+  }
+
+  function buildLead(res) {
+    var k = res.primaryKey;
+    var minPct = pctOf(res, k);
+    var maxPct = pctOf(res, res.topKey);
+    var lead = '';
+
+    if (res.minKeys.length > 1) {
+      if (minPct === 0) {
+        lead = joinLabels(res.minKeys) + ' 기운이 나란히 <b>0%</b>… 완전 방전 상태예요! 그중 <b>' + ELEMENT[k].label + '</b> 기운부터 먼저 충전해 볼게요!';
+      } else {
+        lead = joinLabels(res.minKeys) + ' 기운이 나란히 <b>' + minPct + '%</b>로 가장 부족해요. 그중 <b>' + ELEMENT[k].label + '</b> 기운부터 먼저 충전해 볼게요!';
+      }
+    } else if (minPct === 0) {
+      lead = '지금 <b>' + ELEMENT[k].label + '</b> 기운이 <b>0%</b>… 완전 방전 상태예요!';
+    } else {
+      lead = '지금 <b>' + ELEMENT[k].label + '</b> 기운이 <b>' + minPct + '%</b>로 가장 부족해요.';
+    }
+
+    if (res.maxKeys.length > 1) {
+      lead += ' ' + joinLabels(res.maxKeys) + ' 기운은 ' + maxPct + '%로 넉넉한 편이에요.';
+    } else {
+      lead += ' ' + ELEMENT[res.topKey].label + ' 기운은 <b>' + maxPct + '%</b>로 제일 넉넉하고요.';
+    }
+    return lead;
+  }
+
+  function buildBalanceHtml(res) {
+    var kEl = ELEMENT[res.primaryKey];
+    var d = STEM_DATA[res.stem];
+    var yinPct = Math.round(res.yin / res.total * 100);
+    var yangPct = 100 - yinPct;
+    var head = '음 ' + yinPct + '% · 양 ' + yangPct + '% — ';
+    var tail = ' ' + kEl.label + '의 ' + (d.yang ? '큰 기운(양)' : '작은 기운(음)') + ' <b>' + d.kor + '(' + d.han + ')</b> 충전을 추천해요!';
+    if (res.yang < res.yin) return head + '큰 기운(양)이 적어서,' + tail;
+    if (res.yang === res.yin) return head + '음과 양이 딱 반반! 균형을 맞추려' + tail;
+    return head + '작은 기운(음)이 적어서,' + tail;
+  }
+
+  function buildWhyCalc(res) {
+    var k = res.primaryKey;
+    var cnt = res.counts[k];
+    var pct = pctOf(res, k);
+    var elTxt;
+    if (res.minKeys.length > 1) {
+      elTxt = joinLabels(res.minKeys) + ' 기운이 나란히 <b>' + cnt + '개(' + pct + '%)</b>';
+    } else {
+      elTxt = '<b>' + ELEMENT[k].label + '</b> 기운이 <b>' + cnt + '개(' + pct + '%)</b>';
+    }
+    return '태어난 ' + res.total + '글자 중 ' + elTxt + '로 가장 적고, ' +
+      '양(큰 기운)은 <b>' + res.yang + '개</b> · 음(작은 기운)은 <b>' + res.yin + '개</b>예요.' +
+      (res.total === 6 ? ' (태어난 시간을 몰라 시주 2글자는 빼고 셌어요.)' : '');
+  }
+
+  function buildWhyLead(res) {
+    if (res.yang < res.yin) return '지금은 잔잔한 기운(음)이 더 많아요. 그래서 크고 힘 있게 뻗어 주는 큰 기운(양)을 골랐어요.';
+    if (res.yang === res.yin) return '음과 양이 딱 반반이에요. 균형을 맞추려고 먼저 큰 기운(양)을 골랐어요.';
+    return '지금은 힘찬 기운(양)이 더 많아요. 그래서 조용히 스며드는 작은 기운(음)을 골랐어요.';
+  }
+
+  function renderBalance(res) {
+    var yinPct = Math.round(res.yin / res.total * 100);
+    var yangPct = 100 - yinPct;
+    if (elBalYinN) elBalYinN.textContent = String(res.yin);
+    if (elBalYangN) elBalYangN.textContent = String(res.yang);
+    if (elBalFillYin) elBalFillYin.style.width = yinPct + '%';
+    if (elBalFillYang) elBalFillYang.style.width = yangPct + '%';
+    if (elBalYinLabel) elBalYinLabel.classList.toggle('is-short', res.yin < res.yang);
+    if (elBalYangLabel) elBalYangLabel.classList.toggle('is-short', res.yang < res.yin);
+    if (elBalanceNote) elBalanceNote.innerHTML = buildBalanceHtml(res);
+    if (elBalance) {
+      elBalance.setAttribute('aria-label', '음양 밸런스: 음 ' + res.yin + ' · 양 ' + res.yang + '. ' + elBalanceNote.textContent);
+    }
+  }
+
+  function paint(res, animate) {
+    var s = res.stem;
+    var d = STEM_DATA[s];
+    var k = res.primaryKey;
+    var e = ELEMENT[k];
+    var minPct = pctOf(res, k);
+
+    elChip.textContent = '일주 ' + res.day.k + '(' + res.day.h + ')';
+    setPillar('year', res.year);
+    setPillar('month', res.month);
+    setPillar('day', res.day);
+    setPillar('hour', res.hour);
+
+    var ds = res.day.stem;
+    elIlgan.textContent = '일간 ' + STEMS[ds] + '(' + STEMS_H[ds] + '·' + ELEMENT[STEM_EL[ds]].kor + '·' + (STEM_YANG[ds] ? '양' : '음') + ') · ' + ILGAN_LINES[ds];
+
+    renderBatteries(res, animate);
+    renderBalance(res);
+
+    elDiagTitle.textContent = d.title;
+    elDiagLead.innerHTML = buildLead(res);
+    elDiagBody.textContent = d.body;
+    elWhy.hidden = false;
+    elWhyTitle.textContent = '왜 ' + d.kor + '(' + d.han + ') 충전이 필요할까요?';
+    elWhyCalc.innerHTML = buildWhyCalc(res);
+    elWhyLead.textContent = buildWhyLead(res);
+    elWhyText.textContent = d.why;
+    elMission.hidden = false;
+    elMission.innerHTML = '<b>🌤 오늘의 충전 미션</b> · ' + d.mission;
+    elCheerText.textContent = d.cheer;
+
+    elCalcNote.textContent = '간이 양력 만세력(절입 하루 단위 근사)으로 이 브라우저 안에서 계산했어요 · ' +
+      res.total + '글자 기준' + (res.total === 6 ? ' (태어난 시간을 몰라서 시주 제외)' : '') +
+      ' · 음 ' + res.yin + ' · 양 ' + res.yang +
+      ' · 서버비 0원 · 입력한 생년월일은 어디에도 전송되지 않아요.';
+
+    /* 맞춤 부적 카드 */
+    elAmuCard.classList.remove('is-idle');
+    elAmuPlaceholder.hidden = true;
+    elAmuContent.hidden = false;
+    elAmuActions.hidden = false;
+
+    elAmuImg.setAttribute('data-full', d.img);
+    elAmuImg.src = d.preview;
+    elAmuImg.alt = d.amuletTitle + ' 배경화면 미리보기';
+    elAmuChip.textContent = d.kor + ' · ' + (d.yang ? '큰 기운' : '작은 기운') + ' 충전';
+    elAmuTitle.textContent = d.amuletTitle;
+    elAmuDesc.textContent = d.amuletDesc;
+
+    elSave.href = d.img;
+    elSave.setAttribute('download', d.filename);
+    state.imgUrl = d.img;
+    state.fileName = d.filename;
+
+    /* 진열창 미니 카드 하이라이트 (십간 10종 중 추천 1장에 '충전!' 불) */
+    var cards = document.querySelectorAll('.mini-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.toggle('active', cards[i].getAttribute('data-stem') === String(s));
+    }
+
+    elChute.textContent = d.kor + '(' + d.nick + ') ' + minPct + '% · 꽃분이 부적 나왔어요!';
+
+    if (animate) {
+      [elBatCard, elAmuCard].forEach(function (card) {
+        card.classList.remove('pop');
+        void card.offsetWidth;
+        card.classList.add('pop');
+      });
+    }
+  }
+
+  function paintIdle() {
+    state.res = null;
+
+    elChip.textContent = '아직 안 뽑았어요';
+    ['year', 'month', 'day', 'hour'].forEach(function (key) {
+      $('pbox-' + key).classList.add('is-empty');
+      $('p-' + key).textContent = '—';
+      $('h-' + key).textContent = '—';
+    });
+    elIlgan.textContent = '생년월일을 넣고 뽑으면, 내 일간 한 줄과 어울리는 기운을 알려 줄게!';
+
+    ELEMENT_ORDER.forEach(function (k) {
+      var row = $('bat-' + k);
+      if (!row) return;
+      row.classList.remove('is-min', 'is-max');
+      row.querySelector('.bat-fill').style.width = '0%';
+      row.querySelector('.num').textContent = '0';
+      row.setAttribute('aria-label', ELEMENT[k].label + ' 배터리 0%');
+    });
+
+    if (elBalYinN) elBalYinN.textContent = '0';
+    if (elBalYangN) elBalYangN.textContent = '0';
+    if (elBalFillYin) elBalFillYin.style.width = '0%';
+    if (elBalFillYang) elBalFillYang.style.width = '0%';
+    if (elBalYinLabel) elBalYinLabel.classList.remove('is-short');
+    if (elBalYangLabel) elBalYangLabel.classList.remove('is-short');
+    if (elBalanceNote) elBalanceNote.textContent = '뽑으면 음(작은 기운)과 양(큰 기운)의 밸런스를 알려 줄게!';
+
+    elDiagTitle.textContent = '아직 오행 배터리를 뽑지 않았어요';
+    elDiagLead.innerHTML = '생년월일을 넣고 <b>내 오행 배터리 뽑기</b>를 누르면, 목·화·토·금·수 다섯 배터리와 음·양 밸런스, 오늘의 충전 처방전(십간 10종)이 짠! 하고 나와요.';
+    elDiagBody.textContent = '';
+    elWhy.hidden = true;
+    elWhyTitle.textContent = '';
+    elWhyCalc.textContent = '';
+    elWhyLead.textContent = '';
+    elWhyText.textContent = '';
+    elMission.hidden = true;
+    elMission.innerHTML = '';
+    elCheerText.textContent = '준비됐어? 꽃분이가 기다리고 있을게 🐹';
+    elCalcNote.textContent = '간이 양력 만세력으로 이 브라우저 안에서 바로 계산돼요 · 서버비 0원 · 입력한 생년월일은 어디에도 전송되지 않아요.';
+
+    elAmuCard.classList.add('is-idle');
+    elAmuPlaceholder.hidden = false;
+    elAmuContent.hidden = true;
+    elAmuActions.hidden = true;
+    state.imgUrl = '';
+    state.fileName = '';
+
+    var cards = document.querySelectorAll('.mini-card');
+    for (var i = 0; i < cards.length; i++) cards[i].classList.remove('active');
+
+    elChute.textContent = '생년월일 넣고 버튼을 눌러 봐!';
+  }
+
+  /* =====================================================================
+     6. 뽑기 (계산 + 저장 + URL 반영)
+     ===================================================================== */
+  function saveLocal(dateStr, hourVal) {
+    try {
+      localStorage.setItem(LS_DATE, dateStr);
+      localStorage.setItem(LS_HOUR, hourVal);
+    } catch (e) {}
+  }
+
+  function draw(opts) {
+    opts = opts || {};
+    var dateStr = elDate.value;
+    var hourVal = elHour.value || 'none';
+
+    if (!isValidDateStr(dateStr)) {
+      toast('생년월일을 먼저 골라 줘! 🐹');
+      return false;
+    }
+    if (dateStr > todayStr()) {
+      toast('오늘 이후 날짜는 아직 안 돼! 생년월일을 다시 확인해 줘 😅');
+      return false;
+    }
+
+    var res = calcSaju(dateStr, hourVal);
+    state.res = res;
+    state.date = dateStr;
+    state.hour = hourVal;
+
+    saveLocal(dateStr, hourVal);
+
+    try {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        history.replaceState(null, '', buildShareUrl(dateStr, hourVal));
+      }
+    } catch (e) {}
+
+    paint(res, true);
+
+    if (opts.scroll && window.matchMedia && window.matchMedia('(max-width: 959px)').matches) {
+      setTimeout(function () {
+        try {
+          elBatCard.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+        } catch (e) { elBatCard.scrollIntoView(); }
+      }, 120);
+    }
+    return true;
+  }
+
+  /* =====================================================================
+     7. 저장 (Blob + canvas + 공유시트 안전 폴백)
+     ===================================================================== */
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function isAndroid() {
+    return /Android/i.test(navigator.userAgent || '');
+  }
+
+  function fetchBlob(url) {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('no fetch'));
+    return fetch(url, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.blob();
+    });
+  }
+
+  function xhrBlob(url) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', url, true);
+        xhr.responseType = 'blob';
+        xhr.onload = function () {
+          if (xhr.status === 200 || xhr.status === 0) resolve(xhr.response);
+          else reject(new Error('xhr ' + xhr.status));
+        };
+        xhr.onerror = function () { reject(new Error('xhr error')); };
+        xhr.send();
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function canvasBlob(url) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var c = document.createElement('canvas');
+            c.width = img.naturalWidth || img.width;
+            c.height = img.naturalHeight || img.height;
+            c.getContext('2d').drawImage(img, 0, 0);
+            c.toBlob(function (b) { b ? resolve(b) : reject(new Error('toBlob null')); }, 'image/png');
+          } catch (e) { reject(e); }
+        };
+        img.onerror = function () { reject(new Error('img error')); };
+        img.src = url;
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function loadBlobSafe(url) {
+    return fetchBlob(url)
+      .catch(function () { return xhrBlob(url); })
+      .catch(function () { return canvasBlob(url); })
+      .catch(function () { return null; });
+  }
+
+  function directAnchorDownload(url, name) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 800);
+  }
+
+  var saveBusy = false;
+  function setSaveBusy(busy) {
+    saveBusy = busy;
+    if (busy) {
+      elSave.classList.add('is-busy');
+      elSave.textContent = '⏳ 저장 준비 중…';
+    } else {
+      elSave.classList.remove('is-busy');
+      elSave.textContent = '📥 배경화면 저장하기';
+    }
+  }
+
+  function saveWallpaper() {
+    if (!state.res) { toast('먼저 생년월일 넣고 부적을 뽑아 줘! 🐹'); return; }
+    if (saveBusy) return;
+    var url = state.imgUrl;
+    var name = state.fileName;
+    setSaveBusy(true);
+
+    loadBlobSafe(url).then(function (blob) {
+      if (!blob) {
+        setSaveBusy(false);
+        /* 최후 폴백: 파일을 직접 연(file://) 경우엔 새 탭에 띄워 길게 저장하게 안내 */
+        if (location.protocol === 'file:') {
+          var opened = false;
+          try { opened = !!window.open(url, '_blank'); } catch (e1) { opened = false; }
+          if (opened) {
+            toast('사진을 새 탭에서 열었어! 길게 눌러 "이미지 저장"을 눌러 줘 (인터넷 주소로 열면 버튼 한 번에 저장돼!)');
+            return;
+          }
+        }
+        directAnchorDownload(url, name);
+        toast('저장을 시작했어! 안 되면 사진을 길게 눌러 "이미지 저장"을 눌러 줘');
+        return;
+      }
+
+      var type = blob.type || 'image/png';
+      var file = null;
+      try { file = new File([blob], name, { type: type }); } catch (e) { file = null; }
+
+      var canShareFile = false;
+      if (file && navigator.canShare) {
+        try { canShareFile = navigator.canShare({ files: [file] }); } catch (e2) { canShareFile = false; }
+      }
+
+      /* 아이폰은 공유 시트의 '이미지 저장'이 가장 확실해요 */
+      if (isIOS() && canShareFile && navigator.share) {
+        navigator.share({ files: [file], title: STEM_DATA[state.res.stem].amuletTitle })
+          .then(function () {
+            setSaveBusy(false);
+            toast('공유 시트에서 "이미지 저장"을 눌러 줘 🖼️');
+          })
+          .catch(function (err) {
+            setSaveBusy(false);
+            if (err && err.name === 'AbortError') return;
+            /* 공유 실패 → Blob 다운로드로 폴백 */
+            blobAnchorDownload(blob, url, name);
+          });
+        return;
+      }
+
+      setSaveBusy(false);
+      blobAnchorDownload(blob, url, name);
+      toast(isAndroid()
+        ? '저장 시작! 다운로드 폴더나 알림에서 확인해 줘 📥'
+        : '저장 시작! 다운로드 폴더에서 확인해 줘 📥');
+    });
+  }
+
+  function blobAnchorDownload(blob, url, name) {
+    try {
+      var objUrl = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = objUrl;
+      a.download = name;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        if (a.parentNode) a.parentNode.removeChild(a);
+        URL.revokeObjectURL(objUrl);
+      }, 8000);
+    } catch (e) {
+      directAnchorDownload(url, name);
+    }
+  }
+
+  /* =====================================================================
+     8. 공유 · 복사
+     ===================================================================== */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; })
+        .catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function doShare() {
+    if (!state.res) { toast('먼저 생년월일 넣고 부적을 뽑아 줘! 🐹'); return; }
+    var text = shareTextOf(state.res);
+    var url = buildShareUrl(state.date, state.hour);
+    var full = text + '\n' + url;
+
+    if (navigator.share) {
+      navigator.share({ title: '꽃분이의 오행 배터리 & 맞춤 부적 자판기', text: text, url: url })
+        .then(function () { toast('공유 완료! 고마워 💌'); })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(full).then(function (ok) {
+            toast(ok ? '공유 시트가 안 열려서 문구를 복사했어! 붙여넣어 봐 📋' : '공유가 안 됐어 🙏');
+          });
+        });
+    } else {
+      copyText(full).then(function (ok) {
+        toast(ok ? '이 브라우저는 공유 시트가 없어서 문구를 복사했어! 📋' : '복사가 안 됐어 🙏');
+      });
+    }
+  }
+
+  function doCopy() {
+    if (!state.res) { toast('먼저 생년월일 넣고 부적을 뽑아 줘! 🐹'); return; }
+    var full = shareTextOf(state.res) + '\n' + buildShareUrl(state.date, state.hour);
+    copyText(full).then(function (ok) {
+      toast(ok ? '결과 문구 + 링크 복사 완료! 친구한테 붙여넣어 봐 📋' : '복사가 안 됐어… 길게 눌러 직접 복사해 줘 🙏');
+    });
+  }
+
+  /* =====================================================================
+     9. 크게 보기 라이트박스
+     ===================================================================== */
+  function openLightbox() {
+    if (!state.res) return;
+    var d = STEM_DATA[state.res.stem];
+    elLbImg.src = state.imgUrl;
+    elLbImg.alt = d.amuletTitle + ' 배경화면 크게 보기';
+    elLbCap.textContent = d.amuletTitle + ' · 길게 눌러 "사진 저장"도 돼요 (원본 1080×2340 PNG)';
+    elLightbox.hidden = false;
+    elLightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    try { elLbClose.focus(); } catch (e) {}
+  }
+
+  function closeLightbox() {
+    elLightbox.hidden = true;
+    elLightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  /* =====================================================================
+     10. 테마 (자동 → 라이트 → 다크)
+     ===================================================================== */
+  var themeMode = 'auto';
+  var THEME_LABEL = { auto: '🌗 자동', light: '☀️ 라이트', dark: '🌙 다크' };
+
+  function applyTheme() {
+    var root = document.documentElement;
+    if (themeMode === 'light' || themeMode === 'dark') root.setAttribute('data-theme', themeMode);
+    else root.removeAttribute('data-theme');
+    elThemeBtn.textContent = THEME_LABEL[themeMode];
+    elThemeBtn.setAttribute('aria-label', '화면 테마 바꾸기 (지금: ' + themeMode + ', 누르면 다음 테마)');
+    try { localStorage.setItem(LS_THEME, themeMode); } catch (e) {}
+  }
+
+  /* =====================================================================
+     11. 초기화 & 이벤트
+     ===================================================================== */
+  function init() {
+    buildBatteryRows();
+    paintIdle();
+
+    /* 테마 복원 */
+    try {
+      var savedTheme = localStorage.getItem(LS_THEME);
+      if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'auto') themeMode = savedTheme;
+    } catch (e) {}
+    applyTheme();
+
+    /* 날짜 max = 오늘 */
+    try { elDate.max = todayStr(); } catch (e) {}
+
+    /* URL 파라미터(공유 링크) → 저장된 값 순서로 복원 */
+    var params = {};
+    try {
+      var sp = new URLSearchParams(location.search);
+      params.d = sp.get('d');
+      params.h = sp.get('h');
+    } catch (e) {}
+
+    var savedD = null, savedH = null;
+    try {
+      savedD = localStorage.getItem(LS_DATE);
+      savedH = localStorage.getItem(LS_HOUR);
+    } catch (e) {}
+
+    var fromShare = false;
+    var d = '', h = 'none';
+    if (isValidDateStr(params.d)) {
+      d = params.d;
+      h = isValidHour(params.h) ? params.h : 'none';
+      fromShare = true;
+    } else if (isValidDateStr(savedD)) {
+      d = savedD;
+      h = isValidHour(savedH) ? savedH : 'none';
+    }
+
+    if (d && d <= todayStr()) {
+      elDate.value = d;
+      elHour.value = h;
+      state.date = d;
+      state.hour = h;
+      var res = calcSaju(d, h);
+      state.res = res;
+      paint(res, true);
+      if (fromShare) {
+        elChute.textContent = '공유받은 결과를 보고 있어요! 내 생년월일로 다시 뽑아 봐 🐹';
+      }
+    }
+
+    /* 뽑기 버튼 */
+    elBtn.addEventListener('click', function () {
+      elBtn.classList.remove('shaking');
+      void elBtn.offsetWidth;
+      elBtn.classList.add('shaking');
+
+      var dVal = elDate.value;
+      if (!isValidDateStr(dVal) || dVal > todayStr()) {
+        draw({ scroll: false }); /* 토스트 안내 */
+        return;
+      }
+      elChute.textContent = '드르륵… 오행 배터리 계산 중!';
+      var delay = REDUCED ? 0 : 320;
+      setTimeout(function () {
+        draw({ scroll: true });
+      }, delay);
+    });
+
+    /* 생년월일·시간 바꾸면 이미 뽑았을 때 자동으로 다시 계산 */
+    function onInputChange() {
+      if (state.res) draw({ scroll: false });
+    }
+    elDate.addEventListener('change', onInputChange);
+    elHour.addEventListener('change', onInputChange);
+
+    /* 저장 버튼: a[download] 기본 동작 대신 안전한 Blob 저장 */
+    elSave.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      saveWallpaper();
+    });
+
+    elShareBtn.addEventListener('click', doShare);
+    elCopyBtn.addEventListener('click', doCopy);
+    elPreviewBtn.addEventListener('click', openLightbox);
+
+    /* 라이트박스 닫기 */
+    elLbClose.addEventListener('click', closeLightbox);
+    elLightbox.addEventListener('click', function (ev) {
+      if (ev.target === elLightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !elLightbox.hidden) closeLightbox();
+    });
+
+    /* 테마 버튼 */
+    elThemeBtn.addEventListener('click', function () {
+      themeMode = themeMode === 'auto' ? 'light' : (themeMode === 'light' ? 'dark' : 'auto');
+      applyTheme();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
